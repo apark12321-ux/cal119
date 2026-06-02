@@ -111,7 +111,7 @@ export default function App() {
           
           {/* Brand Row */}
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2 sm:space-x-3">
               <div 
                 className="w-10 h-10 bg-blue-600 rounded-2xl flex items-center justify-center font-black text-white text-xl shadow-xs select-none cursor-pointer hover:bg-blue-700 transition"
                 onClick={() => {
@@ -123,12 +123,12 @@ export default function App() {
                 C
               </div>
               <div>
-                <span className="text-base font-black tracking-tight text-slate-900 block leading-none">대한민국 종합 계산기 포털 119</span>
-                <span className="text-[9px] text-slate-400 font-extrabold tracking-widest mt-1 block uppercase">Mega-Grid Portal 2026 v2.0</span>
+                <span className="text-xs sm:text-base font-black tracking-tight text-slate-900 block leading-none">대한민국 종합 계산기 포털 119</span>
+                <span className="text-[8px] sm:text-[9px] text-slate-400 font-extrabold tracking-widest mt-1 block uppercase">Mega-Grid Portal ~2026</span>
               </div>
             </div>
             
-            <div className="flex items-center space-x-2">
+            <div className="hidden md:flex items-center space-x-2">
               <span className="text-[10px] bg-blue-50 text-blue-600 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider select-none border border-blue-100 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                 실시간 2026 기준 표준적용
@@ -146,7 +146,7 @@ export default function App() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="필요한 계산기 검색 (예: 주휴수당, 평수, 4대보험, 만 나이, N빵)"
+              placeholder="계산기 검색 (주휴수당, 평수, 만 나이 등)"
               className="w-full pl-12 pr-12 py-3 bg-slate-100 border-[2px] border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 rounded-3xl focus:outline-none text-sm font-bold text-slate-800 transition"
             />
             {searchQuery && (
@@ -161,15 +161,15 @@ export default function App() {
           </div>
 
           {/* Horizontally Scrollable Category Filters */}
-          <div className="flex gap-2 overflow-x-auto no-scrollbar py-0.5 pointer-events-auto">
+          <div className="flex gap-2 items-center overflow-x-auto no-scrollbar py-1.5 -my-1 pointer-events-auto -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 flex-nowrap">
             {categories.map((cat) => (
               <button
                 key={cat.key}
                 onClick={() => handleCategorySelect(cat.key)}
-                className={`flex items-center gap-2 px-4 py-2.5 text-xs font-black rounded-full border transition-all whitespace-nowrap cursor-pointer select-none ${
+                className={`flex items-center gap-2 px-4 py-2 text-xs font-black rounded-full border transition-all whitespace-nowrap cursor-pointer select-none shrink-0 ${
                   selectedCategory === cat.key
-                    ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
-                    : 'bg-white border-slate-200 text-slate-650 hover:bg-slate-50'
+                    ? 'bg-blue-600 border-blue-600 text-white shadow-sm ring-2 ring-blue-500/10'
+                    : 'bg-white border-slate-200 text-slate-650 hover:bg-slate-50 shadow-2xs'
                 }`}
               >
                 <LucideIcon name={cat.icon} size={15} />
@@ -378,7 +378,7 @@ export default function App() {
               <strong>법적 면책 공지사항:</strong> 본 종합 메가 계산기 포털 119에서 구동되는 모든 금융 재테크, 노동법정 주휴 일수, 4대보험 공제 실적, 스트레스 DSR 한도 대안, 부동산 임대 중개 수수료 복비 및 단위 평수 계산 모형은 관련 노동법령, 국세 고시, 금융 규제 가이드를 근거로 정밀 모의 정정되어 계산된 자문용 추계 결과입니다. 개개인의 직장 규모, 추가 특약, 은행별 신용, 지자체 조정지역 특성 등 개별 사실 관계와 자율 약정 이력에 비추어 최종 입출금 세무액과는 오차가 있을 수 있습니다. 모든 핵심 계약과 자금 지출, 세금 신고 전에는 반드시 공인 노무사, 세무사, 부동산 중개 공인 파트너 등 정식 보증 권장 인가 자격 소지자의 검수를 거쳐야 함을 명심하십시오.
             </p>
             <p className="text-center font-semibold">
-              서비스 제공원: 알고파트너스 (대표 박예준) | 개인정보 보호책임자: 박예준 | 이메일: support@zip9.kr | 주소: 서울특별시 강남구 테헤란로 427, 14층 (역삼동, 아이에스타워) | © 2026 Housing Hub & Algo Partners. All rights reserved.
+              서비스 제공원: 상상아트 | 사업자등록번호: 272-14-01256 | 통신판매업신고: 제2023-화성동탄-1098호 | 이메일: apark12321@gmail.com | © 2026 상상아트. All rights reserved.
             </p>
           </div>
         </div>
@@ -389,7 +389,7 @@ export default function App() {
           ==================================================================== */}
       {activeCalc && (
         <div 
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in"
+          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4 overflow-y-auto animate-fade-in"
           onClick={() => setActiveId(null)}
           role="dialog"
           aria-modal="true"
@@ -398,12 +398,12 @@ export default function App() {
           
           {/* Modal Container Box */}
           <div 
-            className="bg-white rounded-3xl w-full max-w-2xl border border-slate-100 shadow-2xl overflow-hidden my-8 animate-slide-down flex flex-col max-h-[90vh]"
+            className="bg-white w-full max-w-2xl border border-slate-100 sm:shadow-2xl overflow-hidden sm:my-8 animate-slide-down flex flex-col h-full sm:h-auto sm:max-h-[90vh] rounded-none sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
             
             {/* Modal Navigation Top Title Bar */}
-            <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-150 px-6 py-4 flex items-center justify-between z-30 select-none">
+            <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-150 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between z-30 select-none">
               <div className="flex items-center gap-2.5">
                 <span className="p-2 bg-blue-50 text-blue-650 rounded-xl flex items-center justify-center">
                   <LucideIcon name={activeId === 'weekly-holiday' ? 'CalendarClock' : activeCalc.iconName} size={18} />
@@ -427,7 +427,7 @@ export default function App() {
             </div>
 
             {/* Modal Body Container with Inner Scrolling */}
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6 no-scrollbar">
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-6 no-scrollbar">
               
               {/* INTERACTIVE CALCULATOR ENGINE WIDGET */}
               <div className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
@@ -438,7 +438,7 @@ export default function App() {
                   </span>
                   <span>실시간 계산기 엔진 가동 완료</span>
                 </div>
-                <div className="p-4 sm:p-5 bg-white">
+                <div className="p-1 sm:p-5 bg-white modal-calculator-container">
                   <CalculatorDispatcher calculatorId={activeCalc.id} />
                 </div>
               </div>
@@ -586,7 +586,7 @@ export default function App() {
           ==================================================================== */}
       {activeLegalTab && (
         <div 
-          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-fade-in"
+          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4 overflow-y-auto animate-fade-in"
           onClick={() => setActiveLegalTab(null)}
           role="dialog"
           aria-modal="true"
@@ -594,12 +594,12 @@ export default function App() {
           
           {/* Modal Container Box */}
           <div 
-            className="bg-white rounded-3xl w-full max-w-2xl border border-slate-100 shadow-2xl overflow-hidden my-8 animate-slide-down flex flex-col max-h-[85vh]"
+            className="bg-white w-full max-w-2xl border border-slate-100 sm:shadow-2xl overflow-hidden sm:my-8 animate-slide-down flex flex-col h-full sm:h-auto sm:max-h-[85vh] rounded-none sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
             
             {/* Modal Navigation Top Title Bar */}
-            <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-150 px-6 py-4 flex items-center justify-between z-30 select-none">
+            <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-150 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between z-30 select-none">
               <div className="flex items-center gap-2.5">
                 <span className="p-2 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
                   <LucideIcon name={
@@ -616,7 +616,7 @@ export default function App() {
                     {activeLegalTab === 'disclaimer' && '법적 면책 공시 및 한계 고시'}
                   </h3>
                   <p className="text-[10px] text-slate-400 font-bold mt-0.5">
-                    알고파트너스(대표 박예준) 안심 안가이드 규정
+                    상상아트 안심 가이드 규정
                   </p>
                 </div>
               </div>
@@ -630,7 +630,7 @@ export default function App() {
             </div>
 
             {/* Modal Body with Inner Scrolling */}
-            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-slate-700 text-xs leading-relaxed">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-slate-700 text-xs leading-relaxed">
               
               {/* 1. TERMS OF SERVICE */}
               {activeLegalTab === 'terms' && (
@@ -641,7 +641,7 @@ export default function App() {
                   <div className="space-y-3 font-medium">
                     <p>
                       <strong>제 1 조 (목적)</strong><br />
-                      본 약관은 알고파트너스(대표 박예준, 이하 "회사"라 함)가 제공하는 대한민국 종합 계산기 포털 119 및 관련 제반 서비스(이하 "서비스"라 함)의 이용조건 및 절차, 회사와 이용자 간의 권리, 의무, 책임사항 및 기타 신뢰 관계를 이정함을 목적으로 합니다.
+                      본 약관은 상상아트(이하 "회사"라 함)가 제공하는 대한민국 종합 계산기 포털 119 및 관련 제반 서비스(이하 "서비스"라 함)의 이용조건 및 절차, 회사와 이용자 간의 권리, 의무, 책임사항 및 기타 신뢰 관계를 규정함을 목적으로 합니다.
                     </p>
                     <p>
                       <strong>제 2 조 (용어의 정의)</strong><br />
@@ -674,7 +674,7 @@ export default function App() {
                   </p>
                   <div className="space-y-3 font-medium">
                     <p>
-                      알고파트너스(대표 박예준, 이하 "회사"라 함)는 대한민국 개인정보 보호법 및 정보통신망법에 규율된 개인정보보호 규정을 철저히 이행하며, 이용자의 권익 보호에 만전을 기하고 있습니다.
+                      상상아트(이하 "회사"라 함)는 대한민국 개인정보 보호법 및 정보통신망법에 규율된 개인정보보호 규정을 철저히 이행하며, 이용자의 권익 보호에 만전을 기하고 있습니다.
                     </p>
                     <p>
                       <strong>1. 개인정보의 수집 항목 및 방법</strong><br />
@@ -695,8 +695,8 @@ export default function App() {
                     <p>
                       <strong>4. 개인정보 보호책임자 및 고충처리 창구</strong><br />
                       이용자는 서비스상의 개인정보 이의제기 및 관련 고충 사항에 관하여 아래의 책임 부서 및 책임자에게 즉시 메일을 송신하여 투명한 권리 해결을 요구할 수 있습니다.<br />
-                      - 개인정보 보호책임 지명 이사: 박예준 (대표자 겸임)<br />
-                      - 공식 회신 창구 이메일: <span className="font-extrabold text-blue-600 underline">support@zip9.kr</span>
+                      - 개인정보 보호책임 지명 담당자: 상상아트 개인정보담당자<br />
+                      - 공식 회신 창구 이메일: <span className="font-extrabold text-blue-600 underline">apark12321@gmail.com</span>
                     </p>
                   </div>
                 </div>
@@ -714,7 +714,7 @@ export default function App() {
                         상담 제안 접수가 완료되었습니다
                       </h4>
                       <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                        보내주신 제안과 질의 사안은 알고파트너스 기획운영실 및 플랫폼 기획자인 박예준 대표에게 직배 송신되었습니다.<br />
+                        보내주신 제안과 질의 사안은 상상아트 고객센터로 직배 송신되었습니다.<br />
                         검토를 진행한 후, 작성하신 회신용 이메일 주소(<span className="font-bold text-slate-800">{contactEmail}</span>)로 24시간 이내 성실 상세한 회신 답변서를 전달해 드리겠습니다.
                       </p>
                       <button
@@ -749,9 +749,9 @@ export default function App() {
                     >
                       <div className="bg-slate-50 p-4 rounded-2xl border border-slate-150 space-y-1">
                         <span className="text-[10px] bg-blue-600 text-white font-extrabold px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">직속 접수 시스템</span>
-                        <h5 className="text-xs font-black text-slate-900 mt-1">알고파트너스 상담 / 제휴 제안 / 오류 정정 연계창</h5>
+                        <h5 className="text-xs font-black text-slate-900 mt-1">상상아트 상담 / 제휴 제안 / 오류 정정 연계창</h5>
                         <p className="text-[10px] text-slate-400 leading-normal">
-                          대한민국 최고의 계산 기술력 및 SEO 가이드 제안, 오류 수식 수정 의견, 비즈니스 협업을 성실 전송해 주시기 바랍니다. (대표 박예준 직접 검수)
+                          계산 가이드 제안, 오류 수식 수정 의견, 비즈니스 협업을 성실 전송해 주시기 바랍니다.
                         </p>
                       </div>
 
@@ -822,7 +822,7 @@ export default function App() {
                           required
                         />
                         <label htmlFor="contact-consent-chk" className="cursor-pointer font-bold leading-normal text-slate-650">
-                          귀사 알고파트너스(대표 박예준)의 회신 및 응대 목적 개인정보 자발 전송 및 3개월 단기 수집 처리 방침에 주체적인 자세로 전면 동의합니다. (미동의 시 접수가 전면 사절 처리될 수 있습니다.)
+                          귀사 상상아트의 회신 및 응대 목적 개인정보 자발 전송 및 3개월 단기 수집 처리 방침에 주체적인 자세로 전면 동의합니다. (미동의 시 접수가 전면 사절 처리될 수 있습니다.)
                         </label>
                       </div>
 
@@ -855,11 +855,11 @@ export default function App() {
                     </p>
                     <p>
                       <strong>3. 최종 의결 및 전문가 검수 필수의 원칙</strong><br />
-                      이용자는 계산 연산의 도출 결과만으로 자금 결제를 인가 승인하거나 자필 서명 계약을 확정해서는 아니 되며, 반드시 최종 서명 확인 전에 공인노무사, 인가 회계사, 전문 세무 공인 파트너 등의 유료 및 정식 보증 전수 자문 검토를 의무적으로 거쳐 최종 서명할 것을 보증할 의무를 집니다. 오사용으로 인한 오차나 일방 책임에 대해 당사 알고파트너스(대표 박예준) 및 하객 엔지니어링 개발 파트너진은 상시 면책됨을 고지합니다.
+                      이용자는 계산 연산의 도출 결과만으로 자금 결제를 인가 승인하거나 자필 서명 계약을 확정해서는 아니 되며, 반드시 최종 서명 확인 전에 공인노무사, 인가 회계사, 전문 세무 공인 파트너 등의 유료 및 정식 보증 전수 자문 검토를 의무적으로 거쳐 최종 서명할 것을 보증할 의무를 집니다. 오사용으로 인한 오차나 일방 책임에 대해 당사 상상아트 및 하객 엔지니어링 개발 파트너진은 상시 면책됨을 고지합니다.
                     </p>
                     <p className="text-slate-400 font-bold border-t pt-2 mt-4 text-center">
                       공표 시행일자: 2026년 6월 2일 준칙 적용<br />
-                      알고파트너스 기획운영자 박예준 대표 배상
+                      상상아트 운영진 배상
                     </p>
                   </div>
                 </div>

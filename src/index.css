@@ -180,3 +180,17 @@ input[type="range"] {
 .animate-fade-in {
   animation: fade-in 300ms ease-out forwards;
 }
+
+/* Strip nested card styles of calculators inside the modal wrapper on mobile */
+@media (max-width: 640px) {
+  .modal-calculator-container .w-full.bg-white,
+  .modal-calculator-container .w-full.bg-white.dark\:bg-zinc-900 {
+    background-color: transparent !important;
+    border: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    box-shadow: none !important;
+  }
+}
