@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------
+   Sleek Interface Base Style Overrides
+   ------------------------------------------------------------- */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base Body settings matching Sleek layout */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: #f8fafc; /* slate-50 */
+  color: #0f172a; /* slate-900 */
+}
+
+/* Dynamic Scrollbar hiding for simulated phones */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Elegant, tactile input styling across all components */
+input[type="number"],
+input[type="text"],
+input[type="date"],
+select {
+  background-color: #f1f5f9 !important; /* slate-100 */
+  border: 2px solid #e2e8f0 !important; /* slate-200 */
+  border-radius: 0.75rem !important; /* rounded-xl */
+  padding: 0.85rem 1rem !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important; /* slate-900 */
+  outline: none !important;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border-color: #2563eb !important; /* blue-600 */
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1) !important;
+}
+
+/* Touch targets and slider customizing */
+input[type="range"] {
+  accent-color: #2563eb !important;
+  height: 0.5rem !important;
+  background-color: #cbd5e1 !important; /* slate-300 */
+  border-radius: 9999px !important;
+  cursor: pointer !important;
+}
+
+/* Custom sleek brand color overrides to unify all modules with the Sleek blue-slate palette */
+.bg-rose-600, 
+.bg-rose-650, 
+.bg-indigo-600, 
+.bg-indigo-650, 
+.bg-emerald-650,
+.bg-emerald-600, 
+.bg-teal-600, 
+.bg-lime-600 {
+  background-color: #2563eb !important; /* blue-600 */
+}
+
+.hover\:bg-rose-700:hover, 
+.hover\:bg-indigo-750:hover, 
+.hover\:bg-emerald-700:hover, 
+.hover\:bg-indigo-700:hover, 
+.hover\:bg-teal-700:hover {
+  background-color: #1d4ed8 !important; /* blue-700 */
+}
+
+.text-rose-500, 
+.text-rose-600, 
+.text-emerald-500, 
+.text-emerald-600, 
+.text-indigo-500, 
+.text-indigo-650,
+.text-indigo-650,
+.text-indigo-600, 
+.text-violet-500, 
+.text-violet-600, 
+.text-teal-500, 
+.text-teal-600 {
+  color: #2563eb !important; /* blue-600 */
+}
+
+.border-rose-500, 
+.border-indigo-500, 
+.border-emerald-500, 
+.border-violet-500 {
+  border-color: #3b82f6 !important; /* blue-500 */
+}
+
+.focus\:ring-rose-500:focus, 
+.focus\:ring-indigo-500:focus, 
+.focus\:ring-emerald-500:focus, 
+.focus\:ring-violet-500:focus {
+  --tw-ring-color: #93c5fd !important; /* blue-300 */
+}
+
+.accent-rose-500, 
+.accent-emerald-500, 
+.accent-indigo-500, 
+.accent-violet-500 {
+  accent-color: #2563eb !important;
+}
+
+.bg-rose-50, 
+.bg-emerald-50, 
+.bg-indigo-50, 
+.bg-violet-50, 
+.bg-teal-50 {
+  background-color: #eff6ff !important; /* blue-50 */
+}
+
+.text-rose-800, 
+.text-emerald-800, 
+.text-indigo-800, 
+.text-violet-800, 
+.text-teal-800 {
+  color: #1e3a8a !important; /* blue-900 */
+}
+
+.border-rose-150, 
+.border-emerald-150, 
+.border-indigo-150, 
+.border-violet-150 {
+  border-color: #dbeafe !important; /* blue-100 */
+}
+
+.from-rose-650, 
+.from-rose-600, 
+.from-indigo-600, 
+.from-indigo-650, 
+.from-emerald-600,
+.from-emerald-650 {
+  --tw-gradient-from: #2563eb !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #1d4ed8 !important;
+  --tw-gradient-to: #1d4ed8 !important;
+}
+
+.to-pink-650, 
+.to-pink-600, 
+.to-violet-600, 
+.to-violet-650, 
+.to-teal-600, 
+.to-teal-650 {
+  --tw-gradient-to: #1d4ed8 !important;
+}
+
+/* Quick transition animations */
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-down {
+  animation: slide-down 200ms ease-out forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 300ms ease-out forwards;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "대한민국 종합 계산기 포털 119",
+  "description": "애드센스 승인 최적화 및 모바일 기기 맞춤형 올인원 계산기 포털. 금융, 노무, 건강, 생활 등 다양한 실무 계산기와 SEO 친화적인 상세 가이드, FAQ를 제공합니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
