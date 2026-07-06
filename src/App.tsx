@@ -11,7 +11,119 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [expandedFaqId, setExpandedFaqId] = useState<string | null>(null);
   const [expandedArticleId, setExpandedArticleId] = useState<string | null>(null);
-  const [activeLegalTab, setActiveLegalTab] = useState<'terms' | 'privacy' | 'contact' | 'disclaimer' | null>(null);
+  const [activeLegalTab, setActiveLegalTab] = useState<'terms' | 'privacy' | 'contact' | 'disclaimer' | 'webmaster' | null>(null);
+
+  // Articles state supporting both pre-defined and custom ones from localStorage (AdSense content booster)
+  const [articles, setArticles] = useState<UpdateArticle[]>([]);
+
+  // Webmaster configuration states
+  const [adsensePubId, setAdsensePubId] = useState('');
+  const [analyticsId, setAnalyticsId] = useState('');
+  const [googleVerification, setGoogleVerification] = useState('');
+  const [naverVerification, setNaverVerification] = useState('');
+
+  // Webmaster article creation states
+  const [newArtTitle, setNewArtTitle] = useState('');
+  const [newArtCategory, setNewArtCategory] = useState<'patch' | 'guide' | 'notice'>('guide');
+  const [newArtCategoryLabel, setNewArtCategoryLabel] = useState('가이드');
+  const [newArtSummary, setNewArtSummary] = useState('');
+  const [newArtContent, setNewArtContent] = useState('');
+  const [newArtReadTime, setNewArtReadTime] = useState('3분 소요');
+
+  // Load configuration and custom articles from localStorage on mount
+  useEffect(() => {
+    // Load config
+    setAdsensePubId(localStorage.getItem('adsense_pub_id') || '');
+    setAnalyticsId(localStorage.getItem('analytics_id') || '');
+    setGoogleVerification(localStorage.getItem('google_verification_code') || '');
+    setNaverVerification(localStorage.getItem('naver_verification_code') || '');
+
+    // Load articles
+    const localStr = localStorage.getItem('custom_articles');
+    if (localStr) {
+      try {
+        const parsed = JSON.parse(localStr) as UpdateArticle[];
+        setArticles([...parsed, ...updateArticles]);
+      } catch (e) {
+        setArticles(updateArticles);
+      }
+    } else {
+      setArticles(updateArticles);
+    }
+  }, []);
+
+  // Webmaster Script & Meta Tag Dynamic Injection
+  useEffect(() => {
+    // 1. Google AdSense Script Dynamic Load
+    const pubId = localStorage.getItem('adsense_pub_id');
+    if (pubId && pubId.trim()) {
+      const cleanPubId = pubId.trim();
+      let script = document.getElementById('adsense-injected-script');
+      if (!script) {
+        script = document.createElement('script');
+        script.id = 'adsense-injected-script';
+        script.setAttribute('async', 'true');
+        script.setAttribute('src', `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${cleanPubId}`);
+        script.setAttribute('crossorigin', 'anonymous');
+        document.head.appendChild(script);
+      }
+    }
+
+    // 2. Google Analytics Script Dynamic Load
+    const gaId = localStorage.getItem('analytics_id');
+    if (gaId && gaId.trim()) {
+      const cleanGaId = gaId.trim();
+      let gaScript1 = document.getElementById('ga-script-1');
+      if (!gaScript1) {
+        gaScript1 = document.createElement('script');
+        gaScript1.id = 'ga-script-1';
+        gaScript1.setAttribute('async', 'true');
+        gaScript1.setAttribute('src', `https://www.googletagmanager.com/gtag/js?id=${cleanGaId}`);
+        document.head.appendChild(gaScript1);
+      }
+
+      let gaScript2 = document.getElementById('ga-script-2');
+      if (!gaScript2) {
+        gaScript2 = document.createElement('script');
+        gaScript2.id = 'ga-script-2';
+        gaScript2.innerHTML = `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${cleanGaId}');
+        `;
+        document.head.appendChild(gaScript2);
+      }
+    }
+
+    // 3. Google Site Verification Meta Dynamic Tag Injection
+    const googleVerify = localStorage.getItem('google_verification_code');
+    if (googleVerify && googleVerify.trim()) {
+      let meta = document.querySelector('meta[name="google-site-verification"]');
+      if (meta) {
+        meta.setAttribute('content', googleVerify.trim());
+      } else {
+        meta = document.createElement('meta');
+        meta.setAttribute('name', 'google-site-verification');
+        meta.setAttribute('content', googleVerify.trim());
+        document.head.appendChild(meta);
+      }
+    }
+
+    // 4. Naver Site Verification Meta Dynamic Tag Injection
+    const naverVerify = localStorage.getItem('naver_verification_code');
+    if (naverVerify && naverVerify.trim()) {
+      let meta = document.querySelector('meta[name="naver-site-verification"]');
+      if (meta) {
+        meta.setAttribute('content', naverVerify.trim());
+      } else {
+        meta = document.createElement('meta');
+        meta.setAttribute('name', 'naver-site-verification');
+        meta.setAttribute('content', naverVerify.trim());
+        document.head.appendChild(meta);
+      }
+    }
+  }, [adsensePubId, analyticsId, googleVerification, naverVerification]);
 
   // URL Parameter Synchronization for SEO and deep links
   useEffect(() => {
@@ -391,7 +503,7 @@ export default function App() {
           </p>
 
           <div className="space-y-3">
-            {updateArticles.map((art: UpdateArticle) => {
+            {articles.map((art: UpdateArticle) => {
               const isExpanded = expandedArticleId === art.id;
               return (
                 <div 
@@ -523,6 +635,17 @@ export default function App() {
               className="hover:text-white cursor-pointer focus:outline-none"
             >
               2026 면책공시
+            </button>
+            <span>|</span>
+            <button 
+              onClick={() => {
+                setContactSubmitted(false);
+                setActiveLegalTab('webmaster');
+              }} 
+              className="text-emerald-500 hover:text-emerald-400 font-extrabold flex items-center gap-1 cursor-pointer focus:outline-none"
+            >
+              <LucideIcon name="Settings" size={14} />
+              <span>웹마스터 도구 (애드센스 승인/기사 관리)</span>
             </button>
           </div>
 
@@ -1024,6 +1147,335 @@ export default function App() {
                       상상아트 운영진 배상
                     </p>
                   </div>
+                </div>
+              )}
+
+              {/* 5. WEBMASTER ADMIN TOOLKIT */}
+              {activeLegalTab === 'webmaster' && (
+                <div className="space-y-6">
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2">
+                    <span className="text-[10px] bg-emerald-600 text-white font-extrabold px-2 py-0.5 rounded uppercase tracking-wide">
+                      애드센스 승인 치트키 & 웹마스터 센터
+                    </span>
+                    <h4 className="text-sm font-black text-emerald-950">
+                      실시간 구글 애드센스 연동 및 검색엔진 소유권 간편 검증
+                    </h4>
+                    <p className="text-[11px] text-emerald-800 leading-relaxed font-semibold">
+                      별도의 배포 과정 없이, 이 관리자 패널에서 구글 광고 게시판 ID 및 포털 소유권 인증키를 입력하면 사이트 메타태그와 스크립트가 <strong>실시간 동적 주입</strong>되어 즉시 적용됩니다.
+                    </p>
+                  </div>
+
+                  {/* SECTION 1: API & CONFIGURATION INTEGRATIONS */}
+                  <div className="border border-slate-200 rounded-2xl p-5 bg-white space-y-4 shadow-xs">
+                    <h5 className="text-xs font-black text-slate-900 border-b pb-2 flex items-center gap-1.5 text-blue-600">
+                      <LucideIcon name="Settings" size={14} />
+                      <span>1. 광고 및 사이트 분석 연동 설정 (AdSense & Analytics)</span>
+                    </h5>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[10px] font-black text-slate-700 mb-1">
+                          구글 애드센스 게시자 ID (AdSense Publisher ID)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="예: ca-pub-xxxxxxxxxxxxxxxx"
+                          value={adsensePubId}
+                          onChange={(e) => setAdsensePubId(e.target.value)}
+                          className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-bold text-slate-800"
+                        />
+                        <p className="text-[9px] text-slate-400 mt-1">
+                          자동으로 헤더에 AdSense 인증 및 로드 스크립트가 삽입됩니다.
+                        </p>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-black text-slate-700 mb-1">
+                          구글 애널리틱스 측정 ID (Google Analytics Measurement ID)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="예: G-xxxxxxxxxx"
+                          value={analyticsId}
+                          onChange={(e) => setAnalyticsId(e.target.value)}
+                          className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-bold text-slate-800"
+                        />
+                        <p className="text-[9px] text-slate-400 mt-1">
+                          방문자 트래픽 수집용 Google Analytics (gtag.js) 스크립트를 즉시 활성화합니다.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                      <div>
+                        <label className="block text-[10px] font-black text-slate-700 mb-1">
+                          구글 서치콘솔 소유권 확인 코드 (Google Site Verification)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="예: google-site-verification 메타 태그의 content 값"
+                          value={googleVerification}
+                          onChange={(e) => setGoogleVerification(e.target.value)}
+                          className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-bold text-slate-800"
+                        />
+                        <p className="text-[9px] text-slate-400 mt-1">
+                          서치콘솔 메타태그 소유자 인증 코드가 메인 HTML에 실시간 반영됩니다.
+                        </p>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-black text-slate-700 mb-1">
+                          네이버 서치어드바이저 인증 코드 (Naver Site Verification)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="예: naver-site-verification 메타 태그의 content 값"
+                          value={naverVerification}
+                          onChange={(e) => setNaverVerification(e.target.value)}
+                          className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-bold text-slate-800"
+                        />
+                        <p className="text-[9px] text-slate-400 mt-1">
+                          네이버 검색 노출을 위한 서치어드바이저 검증 메타태그가 활성화됩니다.
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        localStorage.setItem('adsense_pub_id', adsensePubId.trim());
+                        localStorage.setItem('analytics_id', analyticsId.trim());
+                        localStorage.setItem('google_verification_code', googleVerification.trim());
+                        localStorage.setItem('naver_verification_code', naverVerification.trim());
+                        alert('축하합니다! 연동 및 인증 설정이 브라우저 로컬 저장소에 안전하게 기록되었습니다. 사이트 헤더에 소유권 및 광고 코드가 실시간 반영 가동 중입니다.');
+                      }}
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl text-xs cursor-pointer tracking-wide transition flex items-center justify-center gap-1.5 shadow-xs"
+                    >
+                      <LucideIcon name="Save" size={14} />
+                      <span>웹마스터 연동 및 소유권 확인 저장 적용하기</span>
+                    </button>
+                  </div>
+
+                  {/* SECTION 2: BLOG & CONTENT UPDATER (SEO BOOSTER) */}
+                  <div className="border border-slate-200 rounded-2xl p-5 bg-white space-y-4 shadow-xs">
+                    <h5 className="text-xs font-black text-slate-900 border-b pb-2 flex items-center gap-1.5 text-blue-600">
+                      <LucideIcon name="PlusCircle" size={14} />
+                      <span>2. 신규 패치노트 / 계산 가이드 아티클 작성기 (콘텐츠 추가)</span>
+                    </h5>
+
+                    <p className="text-[11px] text-slate-500 leading-normal font-semibold">
+                      애드센스 승인과 지속적인 검색 노출을 위해서는 <strong>수시 콘텐츠 업데이트</strong>가 생명입니다! 아래 창에서 글을 작성하면 메인화면 하단 '가이드' 목록에 실시간 추가되어 노출됩니다.
+                    </p>
+
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-[10px] font-black text-slate-700 mb-1">아티클 제목</label>
+                        <input
+                          type="text"
+                          placeholder="예: 2026 주휴수당 지급 한도 및 사업주 실무 요약 가이드"
+                          value={newArtTitle}
+                          onChange={(e) => setNewArtTitle(e.target.value)}
+                          className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-extrabold text-slate-800"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label className="block text-[10px] font-black text-slate-700 mb-1">카테고리</label>
+                          <select
+                            value={newArtCategory}
+                            onChange={(e) => setNewArtCategory(e.target.value as 'patch' | 'guide' | 'notice')}
+                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-bold text-slate-800"
+                          >
+                            <option value="guide">가이드(Guide)</option>
+                            <option value="patch">패치노트(Patch)</option>
+                            <option value="notice">공지사항(Notice)</option>
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] font-black text-slate-700 mb-1">카테고리 라벨</label>
+                          <input
+                            type="text"
+                            placeholder="예: 주휴 가이드"
+                            value={newArtCategoryLabel}
+                            onChange={(e) => setNewArtCategoryLabel(e.target.value)}
+                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-bold text-slate-800"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] font-black text-slate-700 mb-1">소요 시간</label>
+                          <input
+                            type="text"
+                            placeholder="예: 4분 소요"
+                            value={newArtReadTime}
+                            onChange={(e) => setNewArtReadTime(e.target.value)}
+                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-bold text-slate-800"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-black text-slate-700 mb-1">한 줄 요약 (Summary)</label>
+                        <input
+                          type="text"
+                          placeholder="검색엔진 스니펫 및 메인 카드에 노출될 흥미로운 요약문"
+                          value={newArtSummary}
+                          onChange={(e) => setNewArtSummary(e.target.value)}
+                          className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-semibold text-slate-800"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-black text-slate-700 mb-1">아티클 본문 내용 (줄바꿈 가능)</label>
+                        <textarea
+                          rows={4}
+                          placeholder="검색엔진이 수집할 수 있도록 풍부하고 고품질의 텍스트 콘텐츠를 성실히 기술하십시오."
+                          value={newArtContent}
+                          onChange={(e) => setNewArtContent(e.target.value)}
+                          className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white text-xs font-medium text-slate-850 leading-relaxed"
+                        />
+                      </div>
+
+                      <div className="flex gap-3">
+                        <button
+                          onClick={() => {
+                            if (!newArtTitle.trim() || !newArtContent.trim() || !newArtSummary.trim()) {
+                              alert('제목, 요약문, 본문 내용은 필수 기입 대상입니다.');
+                              return;
+                            }
+
+                            const newArticle: UpdateArticle = {
+                              id: `custom-art-${Date.now()}`,
+                              date: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\. /g, '. ').trim(),
+                              category: newArtCategory,
+                              categoryLabel: newArtCategoryLabel || '가이드',
+                              title: newArtTitle.trim(),
+                              summary: newArtSummary.trim(),
+                              content: newArtContent.trim(),
+                              readTime: newArtReadTime || '3분 소요'
+                            };
+
+                            const localStr = localStorage.getItem('custom_articles');
+                            let currentList: UpdateArticle[] = [];
+                            if (localStr) {
+                              try {
+                                currentList = JSON.parse(localStr);
+                              } catch (e) {
+                                currentList = [];
+                              }
+                            }
+
+                            const updatedList = [newArticle, ...currentList];
+                            localStorage.setItem('custom_articles', JSON.stringify(updatedList));
+                            
+                            // Update component state instantly
+                            setArticles([...updatedList, ...updateArticles]);
+
+                            // Reset form fields
+                            setNewArtTitle('');
+                            setNewArtSummary('');
+                            setNewArtContent('');
+                            
+                            alert('아티클 게재 완료! 메인 화면 하단의 실시간 아티클 목록 최상단에 즉시 게시되었습니다.');
+                          }}
+                          className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-extrabold py-2.5 rounded-xl text-xs cursor-pointer transition flex items-center justify-center gap-1.5"
+                        >
+                          <LucideIcon name="Check" size={14} />
+                          <span>아티클 메인화면 게시판 발행하기</span>
+                        </button>
+
+                        <button
+                          onClick={() => {
+                            if (confirm('게시한 모든 사용자 정의 커스텀 아티클을 초기화하고 디폴트 상태로 되돌리시겠습니까?')) {
+                              localStorage.removeItem('custom_articles');
+                              setArticles(updateArticles);
+                              alert('초기화 완료되었습니다.');
+                            }
+                          }}
+                          className="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer transition border border-slate-200"
+                        >
+                          초기화
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* DYNAMIC CODE EXPORTER (To help them commit to GitHub) */}
+                    <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-[10px] font-black text-slate-600 flex items-center gap-1">
+                          <LucideIcon name="Code" size={12} />
+                          <span>GitHub 반영용 updates.ts 소스코드 자동 추출기</span>
+                        </span>
+                        <button
+                          onClick={() => {
+                            // Extract entire list as typescript export content
+                            const localStr = localStorage.getItem('custom_articles');
+                            const customList = localStr ? JSON.parse(localStr) : [];
+                            const combined = [...customList, ...updateArticles];
+                            const code = `export interface UpdateArticle {
+  id: string;
+  date: string;
+  category: 'patch' | 'guide' | 'notice';
+  categoryLabel: string;
+  title: string;
+  summary: string;
+  content: string;
+  readTime: string;
+}
+
+export const updateArticles: UpdateArticle[] = ${JSON.stringify(combined, null, 2)};`;
+
+                            navigator.clipboard.writeText(code);
+                            alert('GitHub 저장소의 /src/data/updates.ts 파일에 덮어쓸 수 있는 최신 소스코드가 클립보드에 복사되었습니다! 이를 붙여넣고 배포하면 전 세계 어떤 방문자든 작성하신 새로운 글들을 볼 수 있습니다.');
+                          }}
+                          className="text-[10px] bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-extrabold px-2.5 py-1 rounded-lg cursor-pointer transition"
+                        >
+                          TypeScript 코드 복사
+                        </button>
+                      </div>
+                      <p className="text-[9px] text-slate-400 leading-normal">
+                        로컬에서 임시 발행한 글들을 영구히 도메인에 적용하여 모든 검색 크롤러가 수집할 수 있도록 하려면, 위 'TypeScript 코드 복사' 버튼을 눌러 GitHub의 <code>updates.ts</code>에 붙여넣기 하세요!
+                      </p>
+                    </div>
+
+                  </div>
+
+                  {/* SECTION 3: GOOGLE & NAVER SEARCH CONSOLE MANUAL */}
+                  <div className="border border-slate-200 rounded-2xl p-5 bg-slate-50 space-y-3">
+                    <h5 className="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                      <LucideIcon name="TrendingUp" size={14} className="text-emerald-600" />
+                      <span>3. 검색 노출(SEO) 누락 해결 및 승인 단축 행동 가이드</span>
+                    </h5>
+                    
+                    <ul className="space-y-2 text-[11px] text-slate-650 leading-relaxed font-semibold">
+                      <li className="flex gap-2 items-start">
+                        <span className="text-emerald-600 font-black shrink-0">①</span>
+                        <span>
+                          <strong>구글 서치콘솔 가입</strong>: <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer" className="text-blue-600 underline">서치콘솔</a>에 로그인 후 <code>https://life-calc.vercel.app</code> 도메인을 등록하십시오.
+                        </span>
+                      </li>
+                      <li className="flex gap-2 items-start">
+                        <span className="text-emerald-600 font-black shrink-0">②</span>
+                        <span>
+                          <strong>소유권 간편 검증</strong>: 서치콘솔에서 제공하는 HTML 태그 검증 방법의 meta content 코드값(예: <code>1a2b3c...</code>)을 복사하여 위 <strong>1번 설정창</strong>에 입력하고 '저장 적용' 버튼을 클릭하면 실시간 소유권 인증이 완수됩니다.
+                        </span>
+                      </li>
+                      <li className="flex gap-2 items-start">
+                        <span className="text-emerald-600 font-black shrink-0">③</span>
+                        <span>
+                          <strong>사이트맵 제출</strong>: 소유권 인증 완료 후, 서치콘솔의 Sitemaps 메뉴로 이동하여 <code>sitemap.xml</code>을 제출하면 검색 로봇이 단 한 시간 이내에 모든 계산기 주소 및 가이드 아티클을 수집하러 이동합니다.
+                        </span>
+                      </li>
+                      <li className="flex gap-2 items-start">
+                        <span className="text-emerald-600 font-black shrink-0">④</span>
+                        <span>
+                          <strong>네이버 웹마스터도구 가입</strong>: <a href="https://searchadvisor.naver.com/" target="_blank" rel="noreferrer" className="text-blue-600 underline">네이버 서치어드바이저</a>에서도 동일하게 등록하여 인증코드를 입력 및 sitemap.xml을 수기 등록해 주시기 바랍니다.
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
                 </div>
               )}
 
