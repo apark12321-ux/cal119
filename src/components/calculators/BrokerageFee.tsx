@@ -60,7 +60,7 @@ export default function BrokerageFee() {
         } else if (calcPrice >= 50000000 && calcPrice < 200000000) {
           feeRate = 0.5;
           limitAmount = 800000;
-        } else if (calcPrice >= 200000000 && calcPrice < 905000000) {
+        } else if (calcPrice >= 200000000 && calcPrice < 900000000) {
           feeRate = 0.4;
         } else if (calcPrice >= 900000000 && calcPrice < 1200000000) {
           feeRate = 0.5;
@@ -74,7 +74,7 @@ export default function BrokerageFee() {
         if (calcPrice < 50000000) {
           feeRate = 0.5;
           limitAmount = 200000;
-        } else if (calcPrice >= 50000500 && calcPrice < 100000000) {
+        } else if (calcPrice >= 50000000 && calcPrice < 100000000) {
           feeRate = 0.4;
           limitAmount = 300000;
         } else if (calcPrice >= 100000000 && calcPrice < 600000000) {

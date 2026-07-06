@@ -14,19 +14,21 @@ import KoreanAge from './calculators/KoreanAge';
 import FourInsurances from './calculators/FourInsurances';
 import DutchPay from './calculators/DutchPay';
 import SolarLunar from './calculators/SolarLunar';
-import GenericSimulator from './calculators/GenericSimulator';
-import { calculatorsList } from '../data/seoContent';
+import UnemploymentPay from './calculators/UnemploymentPay';
+import AnnualLeave from './calculators/AnnualLeave';
+import GlobalIncomeTax from './calculators/GlobalIncomeTax';
+import RentConverter from './calculators/RentConverter';
+import SmartStoreMargin from './calculators/SmartStoreMargin';
+import RoasCalculator from './calculators/RoasCalculator';
+import GpaConverter from './calculators/GpaConverter';
+import SchoolGrade from './calculators/SchoolGrade';
+import TdeeCalculator from './calculators/TdeeCalculator';
 
 interface Props {
   calculatorId: string;
 }
 
 export default function CalculatorDispatcher({ calculatorId }: Props) {
-  // Find name and category from calculatorsList for fallback GenericSimulator
-  const calcDef = calculatorsList.find((c) => c.id === calculatorId);
-  const name = calcDef ? calcDef.name : '모바일 정교한 연산기';
-  const category = calcDef ? calcDef.category : 'everyday-date';
-
   switch (calculatorId) {
     case 'weekly-holiday':
       return <WeeklyHoliday />;
@@ -58,14 +60,29 @@ export default function CalculatorDispatcher({ calculatorId }: Props) {
       return <DutchPay />;
     case 'solar-lunar-converter':
       return <SolarLunar />;
+    case 'unemployment-pay':
+      return <UnemploymentPay />;
+    case 'annual-leave':
+      return <AnnualLeave />;
+    case 'global-income-tax':
+      return <GlobalIncomeTax />;
+    case 'rent-converter':
+      return <RentConverter />;
+    case 'smartstore-margin':
+      return <SmartStoreMargin />;
+    case 'roas':
+      return <RoasCalculator />;
+    case 'gpa-converter':
+      return <GpaConverter />;
+    case 'school-grade':
+      return <SchoolGrade />;
+    case 'tdee':
+      return <TdeeCalculator />;
     default:
       return (
-        <GenericSimulator
-          calculatorId={calculatorId}
-          name={name}
-          category={category}
-        />
+        <div className="p-8 text-center text-slate-500 font-bold">
+          선택한 계산기를 찾을 수 없거나 올바르지 않은 접근입니다.
+        </div>
       );
   }
 }
-

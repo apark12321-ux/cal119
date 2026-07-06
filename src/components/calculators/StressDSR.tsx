@@ -35,7 +35,7 @@ export default function StressDSR() {
     const strMonthlyFilter = strRate / 12;
     const totalMonths = periodYears * 12;
 
-    // Monthlypayment = P * r * (1+r)^n / ((1+r)^n - 1)
+    // Monthly payment formula
     let standardMonthlyPayment = 0;
     let stressedMonthlyPayment = 0;
 
@@ -92,45 +92,51 @@ export default function StressDSR() {
   };
 
   return (
-    <div className="w-full bg-white rounded-2xl p-4 md:p-6 space-y-5">
-      <div className="space-y-4">
+    <div className="w-full bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 md:p-8 shadow-sm">
+      <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 mb-6 flex items-center gap-2">
+        🏦 금융권 스트레스 DSR 진단 기입
+      </h3>
+
+      <div className="space-y-6">
         {/* Annual Income */}
         <div>
-          <label className="block text-xs font-black text-slate-700 mb-1">
-            본인 연소득 (세전 연간 소득)
+          <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+            본인 연소득 (세전 연간 총 소득금액)
           </label>
           <div className="relative">
             <input
               type="number"
               value={annualIncome || ''}
               onChange={(e) => setAnnualIncome(Number(e.target.value))}
-              className="w-full"
+              placeholder="예: 50000000"
+              className="w-full text-lg font-mono p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-zinc-900 dark:text-zinc-100"
             />
-            <span className="absolute right-4 top-3 text-xs font-bold text-slate-500">원</span>
+            <span className="absolute right-4 top-3 text-zinc-500 font-medium">원</span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">입력값: {formatKrw(annualIncome)}</p>
+          <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-2">환산 단위: {formatKrw(annualIncome)}</p>
         </div>
 
         {/* Existing Annual Debt */}
         <div>
-          <label className="block text-xs font-black text-slate-700 mb-1">
-            기존 보유 대출의 연간 원리금 상환액
+          <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+            타 대출 연간 보유 부채 원리금 상환액
           </label>
           <div className="relative">
             <input
               type="number"
               value={existingAnnualDebt || ''}
               onChange={(e) => setExistingAnnualDebt(Number(e.target.value))}
-              className="w-full"
+              placeholder="예: 10000000"
+              className="w-full text-lg font-mono p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-zinc-900 dark:text-zinc-100"
             />
-            <span className="absolute right-4 top-3 text-xs font-bold text-slate-500">원</span>
+            <span className="absolute right-4 top-3 text-zinc-500 font-medium">원</span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">타 대출 원리금 상출합계: {formatKrw(existingAnnualDebt)}</p>
+          <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-2">환산 단위: {formatKrw(existingAnnualDebt)}</p>
         </div>
 
         {/* New Loan Amount */}
         <div>
-          <label className="block text-xs font-black text-slate-700 mb-1">
+          <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
             신규 신청 예정 주택담보대출 금액
           </label>
           <div className="relative">
@@ -138,43 +144,44 @@ export default function StressDSR() {
               type="number"
               value={newLoanAmount || ''}
               onChange={(e) => setNewLoanAmount(Number(e.target.value))}
-              className="w-full"
+              placeholder="예: 300000000"
+              className="w-full text-lg font-mono p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-zinc-900 dark:text-zinc-100"
             />
-            <span className="absolute right-4 top-3 text-xs font-bold text-slate-500">원</span>
+            <span className="absolute right-4 top-3 text-zinc-500 font-medium font-mono">원</span>
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">주담대 신청금액: {formatKrw(newLoanAmount)}</p>
+          <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-2">환산 단위: {formatKrw(newLoanAmount)}</p>
         </div>
 
         {/* Grid for Rate & Period */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-black text-slate-700 mb-1">
-              신규 대출 기본금리 (%)
+            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+              주담대 기본 금리 (%)
             </label>
             <input
               type="number"
               step="0.01"
               value={baseRate || ''}
               onChange={(e) => setBaseRate(Number(e.target.value))}
-              className="w-full"
+              className="w-full text-lg font-mono p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-zinc-900 dark:text-zinc-100"
             />
           </div>
           <div>
-            <label className="block text-xs font-black text-slate-700 mb-1">
-              대출 상환 만기 (년)
+            <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+              상환 약정 만기 (년)
             </label>
             <input
               type="number"
               value={periodYears || ''}
               onChange={(e) => setPeriodYears(Number(e.target.value))}
-              className="w-full"
+              className="w-full text-lg font-mono p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-zinc-900 dark:text-zinc-100"
             />
           </div>
         </div>
 
         {/* Stress DSR Stage Selection */}
         <div>
-          <label className="block text-xs font-black text-slate-700 mb-2">
+          <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
             스트레스 DSR 규제 적용 단계
           </label>
           <div className="grid grid-cols-3 gap-2">
@@ -187,10 +194,10 @@ export default function StressDSR() {
                 key={stg.num}
                 type="button"
                 onClick={() => setStressStage(stg.num)}
-                className={`py-2 text-[10px] font-bold rounded-lg border transition ${
+                className={`py-3 text-xs font-bold rounded-xl border transition ${
                   stressStage === stg.num
-                    ? 'bg-blue-600 border-blue-600 text-white'
-                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                    ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400'
+                    : 'border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-950 text-zinc-650 dark:text-zinc-400'
                 }`}
               >
                 {stg.label}
@@ -203,74 +210,74 @@ export default function StressDSR() {
         <button
           type="button"
           onClick={calculateDSR}
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition shadow-sm mt-2"
+          className="w-full bg-indigo-650 hover:bg-indigo-750 text-white font-bold py-4 px-6 rounded-xl text-lg shadow-sm active:scale-[0.98] transition animate-none"
         >
-          스트레스 DSR 정밀 모의 산출하기
+          🧮 스트레스 DSR 종합 진단 산출
         </button>
       </div>
 
       {result && (
-        <div className="mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3.5 animate-slide-down">
-          <h4 className="text-xs font-black text-slate-900 border-b border-slate-200 pb-2 flex items-center justify-between">
+        <div className="mt-8 pt-8 border-t border-zinc-100 dark:border-zinc-800 space-y-6 animate-slide-down">
+          <h4 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-4 flex items-center justify-between">
             <span>DSR 시뮬레이션 진단 결과</span>
-            <span className="text-[10px] font-mono text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
-              적용 가산: +{result.stressAddon}%
+            <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-1 rounded-lg">
+              규제 가산 금리: +{result.stressAddon}%
             </span>
           </h4>
 
           {/* Side by side cards */}
-          <div className="grid grid-cols-2 gap-3 text-center">
-            <div className="bg-white p-3 rounded-lg border border-slate-150">
-              <span className="text-[9px] text-slate-400 font-bold block">기본 DSR (가산 미적용)</span>
-              <span className={`text-md font-black block mt-1 ${result.standardDsr > 40 ? 'text-red-500' : 'text-slate-800'}`}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+            <div className="bg-zinc-50 dark:bg-zinc-950 p-5 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+              <span className="text-[11px] text-zinc-400 font-bold block mb-2">기본 DSR (가산 미적용)</span>
+              <span className={`text-2xl font-extrabold block ${result.standardDsr > 40 ? 'text-red-500' : 'text-zinc-850 dark:text-zinc-100'}`}>
                 {result.standardDsr} %
               </span>
-              <span className={`inline-block text-[8px] font-extrabold px-1.5 py-0.5 rounded mt-1.5 ${
-                result.isPassStandard ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'
+              <span className={`inline-block text-[10px] font-extrabold px-2.5 py-1 rounded-full mt-3 ${
+                result.isPassStandard ? 'bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600' : 'bg-red-50 dark:bg-red-950/20 text-red-600'
               }`}>
-                {result.isPassStandard ? '규제 만족' : '한도 초과'}
+                {result.isPassStandard ? '규제 만족 (40% 이하)' : '한도 초과 (40% 초과근)'}
               </span>
             </div>
 
-            <div className="bg-white p-3 rounded-lg border border-slate-150">
-              <span className="text-[9px] text-slate-400 font-bold block">스트레스 DSR (규제선)</span>
-              <span className={`text-md font-black block mt-1 ${result.stressedDsr > 40 ? 'text-red-600' : 'text-blue-600'}`}>
+            <div className="bg-zinc-50 dark:bg-zinc-950 p-5 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+              <span className="text-[11px] text-zinc-400 font-bold block mb-2 font-black">스트레스 DSR (조정 한도)</span>
+              <span className={`text-2xl font-extrabold block ${result.stressedDsr > 40 ? 'text-red-600 font-black' : 'text-indigo-600 dark:text-indigo-400'}`}>
                 {result.stressedDsr} %
               </span>
-              <span className={`inline-block text-[8px] font-extrabold px-1.5 py-0.5 rounded mt-1.5 ${
-                result.isPassStressed ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'
+              <span className={`inline-block text-[10px] font-extrabold px-2.5 py-1 rounded-full mt-3 ${
+                result.isPassStressed ? 'bg-emerald-50 dark:bg-emerald-950/20 text-emerald-600' : 'bg-red-50 dark:bg-red-950/20 text-red-600'
               }`}>
-                {result.isPassStressed ? '규제 만족' : '한도 초과'}
+                {result.isPassStressed ? '규제 만족 (40% 이하)' : '한도 초과 (우려 상태)'}
               </span>
             </div>
           </div>
 
           {/* Details breakdown */}
-          <div className="text-[10px] space-y-1.5 text-slate-600 border-t border-slate-150 pt-2.5 font-sans">
-            <div className="flex justify-between">
-              <span>연소득 대비 기존 대출 원리금 비율:</span>
-              <span className="font-bold text-slate-850">
+          <div className="space-y-3.5 text-sm">
+            <div className="flex justify-between items-center py-2.5 border-b border-zinc-100 dark:border-zinc-850">
+              <span className="text-zinc-650 dark:text-zinc-400">연소득 대비 타 부채 상환금의 비율</span>
+              <span className="font-bold text-zinc-800 dark:text-zinc-200">
                 {incomePercentage(existingAnnualDebt, annualIncome)} %
               </span>
             </div>
-            <div className="flex justify-between">
-              <span>신규 주담대 예상 연간 원리금 (기본):</span>
-              <span className="font-bold text-slate-850">{formatKrw(result.standardNewAnnual)}</span>
+            <div className="flex justify-between items-center py-2.5 border-b border-zinc-100 dark:border-zinc-850">
+              <span className="text-zinc-650 dark:text-zinc-400">신규 주담대 예상 원리금 (가산 전)</span>
+              <span className="font-bold text-zinc-800 dark:text-zinc-200 font-mono">{formatKrw(result.standardNewAnnual)}</span>
             </div>
-            <div className="flex justify-between text-blue-600">
-              <span>신규 주담대 예상 연간 원리금 (스트레스):</span>
-              <span className="font-bold">{formatKrw(result.stressedNewAnnual)}</span>
+            <div className="flex justify-between items-center py-2.5 border-b border-zinc-100 dark:border-zinc-855 text-indigo-600 dark:text-indigo-400">
+              <span className="font-semibold">신규 주담대 예상 원리금 (스트레스 가산 적용)</span>
+              <span className="font-bold font-mono">{formatKrw(result.stressedNewAnnual)}</span>
             </div>
           </div>
 
-          <div className={`p-2.5 rounded-lg text-[10px] leading-relaxed font-bold ${
+          <div className={`p-4 rounded-xl text-xs leading-relaxed font-bold ${
             result.isPassStressed
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-150'
-              : 'bg-red-50 text-red-800 border border-red-150'
+              ? 'bg-emerald-50 dark:bg-emerald-950/10 text-emerald-800 dark:text-emerald-350 border border-emerald-150 dark:border-emerald-900/30'
+              : 'bg-red-50 dark:bg-red-950/10 text-red-800 dark:text-red-350 border border-red-150 dark:border-red-900/30'
           }`}>
             👉 {result.isPassStressed
-              ? '조정대상 기준인 DSR 40% 한도 규정을 무난히 관통합니다. 자금 마련이 순조롭습니다!'
-              : '스트레스 DSR이 40%를 초과하여 은행 가이드라인 한도를 초과할 확률이 매우 높습니다. 신규 대출 신청 금액을 소폭 축조 혹은 세기 조정하십시오.'}
+              ? '가상 가산 금리를 적용하더라도 DSR 상한선인 40% 규제 한도 내에 안착하므로 주택 대출 심사에 무난히 가결될 가능성이 높습니다.'
+              : '스트레스 가산 시 40% 한도 초과 상태이므로 대출 승인이 거절되거나 감액 조치될 확률이 매우 높습니다. 대출 신청액 자체를 낮추거나 약정 기간을 늘려 월 부담을 감쇄시키십시오.'}
           </div>
         </div>
       )}

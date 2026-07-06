@@ -113,31 +113,35 @@ export default function KoreanAge() {
   };
 
   return (
-    <div className="w-full bg-white rounded-2xl p-4 md:p-6 space-y-5">
-      <div className="space-y-4">
+    <div className="w-full bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 md:p-8 shadow-sm">
+      <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 mb-6 flex items-center gap-2">
+        📅 생년월일 및 연령 판정일 기입
+      </h3>
+
+      <div className="space-y-6">
         {/* Birth Date Input */}
         <div>
-          <label className="block text-xs font-black text-slate-700 mb-1">
+          <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
             태어난 생년월일
           </label>
           <input
             type="date"
             value={birthDate}
             onChange={(e) => setBirthDate(e.target.value)}
-            className="w-full"
+            className="w-full text-lg font-mono p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-zinc-900 dark:text-zinc-100"
           />
         </div>
 
         {/* Base Date Input */}
         <div>
-          <label className="block text-xs font-black text-slate-700 mb-1">
+          <label className="block text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
             판정 기준일 (기본값 오늘)
           </label>
           <input
             type="date"
             value={baseDate}
             onChange={(e) => setBaseDate(e.target.value)}
-            className="w-full"
+            className="w-full text-lg font-mono p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-zinc-900 dark:text-zinc-100"
           />
         </div>
 
@@ -145,66 +149,66 @@ export default function KoreanAge() {
         <button
           type="button"
           onClick={handleCalculate}
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition shadow-sm mt-2"
+          className="w-full bg-indigo-650 hover:bg-indigo-750 text-white font-bold py-4 px-6 rounded-xl text-lg shadow-sm active:scale-[0.98] transition"
         >
-          만 나이 / 연 나이 정밀 판독하기
+          🧮 나이 및 출생 정보 정밀 분석
         </button>
       </div>
 
       {result && (
-        <div className="mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-4 animate-slide-down">
-          <h4 className="text-xs font-black text-slate-900 border-b border-slate-200 pb-2">
-            연령 체계 일망타진 판독표
+        <div className="mt-8 pt-8 border-t border-zinc-100 dark:border-zinc-800 space-y-5 animate-slide-down">
+          <h4 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-4">
+            📊 연령 체계 종합 판독표
           </h4>
 
           {/* Core Age Cards */}
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="bg-white p-2.5 rounded-lg border border-slate-150">
-              <span className="text-[9px] text-slate-400 font-bold block">국제 표준 만 나이</span>
-              <span className="text-lg font-black block text-blue-600 mt-1">
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <span className="text-[11px] text-zinc-400 font-bold block">만 나이 (법정)</span>
+              <span className="text-xl font-extrabold block text-indigo-600 dark:text-indigo-400 mt-2">
                 만 {result.manAge}세
               </span>
             </div>
-            <div className="bg-white p-2.5 rounded-lg border border-slate-150">
-              <span className="text-[9px] text-slate-400 font-bold block">병역/청소년 연 나이</span>
-              <span className="text-lg font-black block text-slate-800 mt-1">
+            <div className="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <span className="text-[11px] text-zinc-400 font-bold block">연 나이 (병역/보호)</span>
+              <span className="text-xl font-extrabold block text-zinc-800 dark:text-zinc-200 mt-2">
                 {result.yeonAge}세
               </span>
             </div>
-            <div className="bg-white p-2.5 rounded-lg border border-slate-150">
-              <span className="text-[9px] text-slate-400 font-bold block">한국식 옛날 세는나이</span>
-              <span className="text-lg font-black block text-slate-400 mt-1">
+            <div className="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-xl border border-zinc-100 dark:border-zinc-800">
+              <span className="text-[11px] text-zinc-400 font-bold block">세는 나이 (전통)</span>
+              <span className="text-xl font-extrabold block text-zinc-400 mt-2">
                 {result.koreanAge}세
               </span>
             </div>
           </div>
 
           {/* Quick info block */}
-          <div className="text-[10px] space-y-1.5 text-slate-600 border-t border-slate-150 pt-2.5">
-            <div className="flex justify-between">
-              <span>올해 생일 도과 여부:</span>
-              <span className={`font-bold ${result.isBirthdayPassed ? 'text-emerald-600' : 'text-blue-500'}`}>
-                {result.isBirthdayPassed ? '올해 생일 지남 (축하합니다!)' : '올해 생일 아직 안 지남'}
+          <div className="space-y-3.5 text-sm">
+            <div className="flex justify-between items-center py-2 border-b border-zinc-100 dark:border-zinc-850">
+              <span className="text-zinc-650 dark:text-zinc-400">올해 생일 지남 여부</span>
+              <span className={`font-bold ${result.isBirthdayPassed ? 'text-emerald-600' : 'text-indigo-650'}`}>
+                {result.isBirthdayPassed ? '이미 지났음 🎉' : '아직 도래 전 ⏳'}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span>다음 생일까지 남은 디데이:</span>
-              <span className="font-bold text-slate-800">
-                {result.daysToNextBirthday === 0 ? '바로 오늘이 생일입니다! 🎉' : `D-${result.daysToNextBirthday} 일`}
+            <div className="flex justify-between items-center py-2 border-b border-zinc-100 dark:border-zinc-855">
+              <span className="text-zinc-650 dark:text-zinc-400">다음 생일까지 남은 디데이</span>
+              <span className="font-bold text-zinc-800 dark:text-zinc-200 font-mono">
+                {result.daysToNextBirthday === 0 ? '바로 오늘이 생일입니다! 🥳' : `D-${result.daysToNextBirthday}일`}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span>띠 (태어난 해 육십갑자):</span>
-              <span className="font-bold text-slate-800">{result.zodiac} 띠</span>
+            <div className="flex justify-between items-center py-2 border-b border-zinc-100 dark:border-zinc-855">
+              <span className="text-zinc-650 dark:text-zinc-400">태어난 해 육십갑자 띠 (Zodiac)</span>
+              <span className="font-bold text-zinc-800 dark:text-zinc-200">{result.zodiac} 띠</span>
             </div>
-            <div className="flex justify-between">
-              <span>태어난 날짜 별자리:</span>
-              <span className="font-bold text-slate-800">{result.constellation}</span>
+            <div className="flex justify-between items-center py-2 border-b border-zinc-100 dark:border-zinc-855">
+              <span className="text-zinc-650 dark:text-zinc-400">출생일 별자리 (Constellation)</span>
+              <span className="font-bold text-zinc-800 dark:text-zinc-200">{result.constellation}</span>
             </div>
           </div>
 
-          <p className="text-[9px] text-slate-400 bg-white p-2 rounded-lg border border-slate-100">
-            * 2023년 6월 28일부로 대한민국 행정 및 사법 기본법상 연령 기준은 예외 없이 '만 나이'로 전면 통일되었습니다. 다만 병역법, 청소년보호법 등 일부 법률은 '연 나이'를 고수하므로 목적성에 유의하세요.
+          <p className="text-[11px] text-zinc-450 dark:text-zinc-500 leading-relaxed bg-zinc-50 dark:bg-zinc-950 p-4 border border-zinc-100 dark:border-zinc-800 rounded-xl">
+            * 2023년 6월 28일부로 대한민국 민법 및 행정 기본법령상 연령 표시는 원칙적으로 '만 나이'로 완전히 일원화되었습니다. 다만 소방/보안/병역의무/청소년규제 등 연도 관리 법령은 편의상 '연 나이'를 예외 적용하고 있습니다.
           </p>
         </div>
       )}

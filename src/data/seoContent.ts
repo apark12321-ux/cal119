@@ -1,6 +1,5 @@
 import { CalculatorDef, CalculatorCategory } from '../types';
 
-// Raw list containing all 119 calculators defined in categories
 const baseCalculators: {
   id: string;
   name: string;
@@ -8,11 +7,8 @@ const baseCalculators: {
   category: CalculatorCategory;
   iconName: string;
   shortDesc: string;
-  customSeo?: any;
+  customSeo: any;
 }[] = [
-  // =======================================
-  // 1. 노무/인사 (13개)
-  // =======================================
   {
     id: 'four-insurances',
     name: '4대보험 실시간 요율 계산기',
@@ -44,7 +40,7 @@ const baseCalculators: {
         {
           id: 'four-ins-q3',
           question: '근로자가 5인 미만인 점포도 고용보험 실업급여 혜택 대상이 성립되나요?',
-          answer: '네, 상시근로자 수와 무관하게 1인 이상을 고용하는 모든 일반 사업장의 근로자는 고용보험 및 타 사회보험 납부 대상에 전적으로 포섭되어 당연 수급권을 소지합니다.'
+          answer: '네, 상시근로자 수와 무관하게 1인 이상을 고용하는 모든 사업장의 근로자는 고용보험 및 타 사회보험 납부 대상에 전적으로 포섭되어 당연 수급권을 소지합니다.'
         }
       ],
       precautions: [
@@ -136,20 +132,6 @@ const baseCalculators: {
       ]
     }
   },
-  { id: 'unemployment-benefit', name: '실업급여 계산기', title: '고용보험 실적 구직급여 구획 자격 계산기', category: 'labor', iconName: 'Coins', shortDesc: '퇴사 조건 및 가입 기금을 기초로 예상 구직급여 지급 상하한선 및 총액을 가늠합니다.' },
-  { id: 'annual-leave-allowance', name: '연차수당 계산기', title: '연차휴가 미사용 근로 정산 수당 산정기', category: 'labor', iconName: 'Clock', shortDesc: '사용한 연차 일수 외의 잔여 미사용 연차에 대한 통상임금 기준 보상금을 추출합니다.' },
-  { id: 'ordinary-wage-converter', name: '통상임금 환산기', title: '급여 구조 분석 기반 통상 일급·시급 환산 정산법', category: 'labor', iconName: 'Scale', shortDesc: '각종 정액 수당을 합산하여 연장근로수당의 모태가 되는 기본 통상 시급과 일당을 구합니다.' },
-  { id: 'overtime-night-holiday-pay', name: '연장/야간/휴일 근로수당 계산기', title: '근로 수급 초과 통상임금 1.5배 가산 근로수당 계산기', category: 'labor', iconName: 'Clock', shortDesc: '법적 기준시간(8시간)을 초과한 가혹 근로 및 야간 시간에 대한 50% 가산 수당을 구합니다.' },
-  { id: 'layoff-notice-pay', name: '해고예고수당 계산기', title: '30일 전 예고 미이행에 정착된 30일분 통상임금 보상 산정기', category: 'labor', iconName: 'FileText', shortDesc: '사전 30일 전 해고 미통지 시 근로자가 보장받아야 하는 법적 통상임금 수령액을 계산합니다.' },
-  { id: 'parental-leave-pay', name: '육아휴직 급여 계산기', title: '고용보험 기금 통상임금 80% 지원 육아휴직수당 계산기', category: 'labor', iconName: 'Users', shortDesc: '신생아 보육을 위해 사용하는 육아휴직 기간 동안 지급되는 월간 최대 구제 수령액을 산출합니다.' },
-  { id: 'daily-worker-tax', name: '일용직 소득세 계산기', title: '일용근로자 원천징수 면세 및 비과세 구간 세액 공제기', category: 'labor', iconName: 'Receipt', shortDesc: '일수별 일급 기준 근로소득 기본공제(15만 원)를 차감한 세무 원천징수 실납부 세액을 산출합니다.' },
-  { id: 'comprehensive-wage-reversal', name: '포괄임금제 역산기', title: '고정 연장근로시간 수당이 녹아든 포괄임금 구조 기본급 발굴기', category: 'labor', iconName: 'Calculator', shortDesc: '전체 고정 급여 안에 포함되어 숨겨진 기본 고정 시급과 가산 야간 근로 한도 수당을 역산 추출합니다.' },
-  { id: 'maternity-leave-pay', name: '출산전후휴가 급여 계산기', title: '여성근로자 출산휴가 복리 증대 보조 수당 수령기', category: 'labor', iconName: 'Users', shortDesc: '다자녀 혹은 단자녀 출산전후 90일 복무 보조 구역 동안 지원되는 정부/사내 균등 자금을 산출합니다.' },
-  { id: 'probation-minimum-wage', name: '수습기간 최저임금 90% 반영 계산기', title: '수습 3개월 한정 최저 수당 하향 10% 안전 요건 계산기', category: 'labor', iconName: 'UserCheck', shortDesc: '계약 1년 이상 조건 성사 시, 수습 3개월 동안 적용 가능한 법정 최저시급 90% 감액 한도를 시뮬레이션합니다.' },
-
-  // =======================================
-  // 2. 금융/세무 (14개)
-  // =======================================
   {
     id: 'salary-net',
     name: '급여 실수령액 계산기',
@@ -161,7 +143,7 @@ const baseCalculators: {
       intro: '우리가 수령하는 실질 현금은 근로계약서상의 계약액과 크게 차이가 발생합니다. 바로 국민연금, 건강보험, 요양보험, 고용보험의 4대 사회보험과 소득세, 지방소득세가 매달 사전 징수(원천징수)되기 때문입니다. 법정 보험 요율과 간이세액표 기준에 맞춰 정교하게 공제 차트를 도출해 냅니다.',
       formulaTitle: '4대 보험 및 세금 법정 요율 기준',
       formulaDesc: '근로자가 부담하는 4대 보험 비율은 매년 법적으로 갱신됩니다. 보수월액을 기준으로 회사와 개인이 각각 정해진 비율만큼 반반씩 기여 또는 별도 분할 납부하게 됩니다.',
-      formulaEquation: '국민연금: 보수액의 4.5% | 건강보험: 보수액의 3.54%\n장기요양보험: 건강보험료의 12.95% | 고용보험: 보수액의 0.9%\n근로소득세: 국세청 간이세액표 준용 (부양가족 수 및 비과세 포함)',
+      formulaEquation: '국민연금: 보수액의 4.5% | 건강보험: 보수액의 3.545%\n장기요양보험: 건강보험료의 12.95% | 고용보험: 보수액의 0.9%\n근로소득세: 국세청 간이세액표 준용 (부양가족 수 및 비과세 포함)',
       howToUse: [
         '연봉(세전) 혹은 월급(세전)을 분류 선택합니다.',
         '자신의 보수 총액과 고정된 비과세 식대(기본 20만 원 한도)를 기입합니다.',
@@ -172,7 +154,7 @@ const baseCalculators: {
         {
           id: 'salary-q1',
           question: '식대 비과세 확장은 최대 얼마까지 급여 명세에 들어가나요?',
-          answer: '소득세법 개정에 따라 월 20만 원까지 식비 비과세 한도가 상향 조정 및 정착되었습니다. 비과세 급여는 보수월액 산정 및 소득세 과세 대상에서 제외되므로 4대 보험과 소득세 절세의 직접적인 윤활유 역할을 합니다.'
+          answer: '소득세법 개정에 따라 월 20만 원까지 식비 비과세 한도가 상향 조정 및 정착되었습니다. 비과세 급여는 보수월액 산정 및 소득세 과세 대상에서 제외되므로 4대 보험와 소득세 절세의 직접적인 윤활유 역할을 합니다.'
         },
         {
           id: 'salary-q2',
@@ -232,22 +214,6 @@ const baseCalculators: {
       ]
     }
   },
-  { id: 'global-income-tax', name: '종합소득세 과세표준 계산기', title: '5월 종합소득세 누진세율 및 세정 공제액 계산기', category: 'finance', iconName: 'Receipt', shortDesc: '근로, 사업, 연금소득 등 합산 종합소득금액에 기초한 구간별 정교한 산출세액을 공제 배정합니다.' },
-  { id: 'vat-refund', name: '부가가치세 환급 계산기', title: '개인/일반사업자 매출-매입 부가가치세 환급 환산법', category: 'finance', iconName: 'Percent', shortDesc: '일반과세자 과세수입에 따른 공급가액에서 매입세액공제를 차감한 국세 환급/납부액을 정산합니다.' },
-  { id: 'gift-inheritance-tax', name: '증여세/상속세 면제한도 계산기', title: '직계존비속 증여 및 상속 세법상 법적 공제 공제한도 계산기', category: 'finance', iconName: 'Scale', shortDesc: '배우자(6억), 자녀(5천), 미성년자(2천) 등 가족 관계별 무상 증여 한도와 초과 세법 세액을 보여줍니다.' },
-  { id: 'stock-crypto-capital-gains-tax', name: '주식/코인 양도소득세 계산기', title: '국내외 해외 주식 및 가상자산 양도소득 비과세 한도 계산기', category: 'finance', iconName: 'TrendingUp', shortDesc: '해외주식 기본공제(250만 원)를 공제한 소득 차액에 대한 22% 단일 양도세율 최종 정산 실적 세액을 계산합니다.' },
-  { id: 'minus-account-daily-interest', name: '마이너스통장 이자 일할 계산기', title: '신용대출 마이너스 한도 연동 하루 단위 일급 이자 산정기', category: 'finance', iconName: 'Coins', shortDesc: '사용한 마이너스 통장 인출 금액과 차용 일자(일수)를 비례하여 실시간 통장에서 빠져나갈 이자를 추산합니다.' },
-  { id: 'compound-interest-72-rule', name: '복리 효과(72의 법칙) 계산기', title: '원금 두 배 자산 팽창 복리 이율 기간 연동 계산기', category: 'finance', iconName: 'Percent', shortDesc: '원금이 두 배로 복리 불어나기 위해 필요한 연도(기간)와 연이율의 사상적 매칭(72 ÷ 수익률)을 역산합니다.' },
-  { id: 'corporate-tax', name: '법인세 과세표준 계산기', title: '법인 소득 규모별 누진 세율 및 납부 지방세 세액기', category: 'finance', iconName: 'Receipt', shortDesc: '일반 중소/중견기업 법인 과세표준에 따른 다단계 세율(9% ~ 24%)을 통과한 지출 세금을 구합니다.' },
-  { id: 'crypto-income-tax', name: '가상자산 소득세 계산기', title: '비트코인 및 가상화폐 양도차익 비과세 공제 계산기', category: 'finance', iconName: 'Coins', shortDesc: '가상자산 투자 이익에 과세 예정 수치와 공제 한도 가속선을 반영한 순수 예상 공제 후 세부 납부액입니다.' },
-  { id: 'withholding-tax-reversal', name: '원천징수 영수증 역산(3.3%/4.4%) 계산기', title: '프리랜서 및 사업소득 3.3% 역정산 원전 세전 급여 추출기', category: 'finance', iconName: 'Calculator', shortDesc: '통장에 수령된 실 이체 액수를 바탕으로 원래 계약서상의 세전 계약 지급 총액을 3.3% 역산해 냅니다.' },
-  { id: 'time-value-of-money', name: '화폐 가치 시간 변환기', title: '인플레이션 물가 연도별 화폐 가치 과거/미래 소급 변환기', category: 'finance', iconName: 'Clock', shortDesc: '과거 기준의 1억 원이 2026년 오늘날 소비 물가를 타고 얼마의 가상 가치로 가늠되는지 대조합니다.' },
-  { id: 'severance-income-tax', name: '퇴직소득세 분리과세 계산기', title: '퇴직 소득 공제 근속연수 비례 퇴직세 세법 공제기', category: 'finance', iconName: 'Receipt', shortDesc: '퇴직금 수령액에서 재직 기간(근속년)에 기한 기본공제를 감가 차감해 고율 중과세를 회피하는 세액 산출입니다.' },
-  { id: 'pension-irp-tax-deduction', name: '연금저축/IRP 세액공제 계산기', title: '연간 연금 납임금 최대 900만 원 공제에 따른 연말정산 환원금', category: 'finance', iconName: 'Coins', shortDesc: '개인형 퇴직연금 가입 금액에 기해 납세자가 연말정산 시 환급받게 될 세액(지출 절세 13.2% 혹은 16.5%)을 계산합니다.' },
-
-  // =======================================
-  // 3. 대출/부동산 특화 (15개)
-  // =======================================
   {
     id: 'stress-dsr',
     name: '스트레스 DSR 정밀 계산기',
@@ -256,7 +222,7 @@ const baseCalculators: {
     iconName: 'Landmark',
     shortDesc: '2026년 공시된 스트레스 가산금리(단계별 차등)를 적용하여 시중 은행 대출 한도를 정밀 산출합니다.',
     customSeo: {
-      intro: '스트레스 DSR 정밀 계산기는 정부가 가계부채 관리를 위해 시행 중인 가산금리(스트레스 금리) 규정을 융합한 시뮬레이터입니다. 연소득, 기존 대출, 신규 대출 금리 및 거치 조건에 비추어 최고 1.2% 범위의 단계별 페널티를 완벽히 가산 수용하여 안정적인 자전 계획 통로를 마련합니다.',
+      intro: '스트레스 DSR 정밀 계산기는 정부가 가계부채 관리를 위해 시행 중인 가산금리(스트레스 금리) 규정을 융합한 시뮬레이터입니다. 연소득, 기존 대출, 신규 대출 금리 및 거치 조건에 비추어 최고 1.2% 범위의 단계별 페널티를 완벽히 가산 수용하여 안정적인 자융 계획 통로를 마련합니다.',
       formulaTitle: '스트레스 DSR (총부채원리금상환비율) 산출 산식',
       formulaDesc: '기본 DSR 수식에 가산 단계 금리(Stressed Interest Rate)를 신규 대출 이자 요율로 설정해 도출된 원리금 분할 상환 총합을 연소득으로 나누어 비율을 책정합니다.',
       formulaEquation: 'Stressed Interest Rate = Base Rate + Stress Addon (Stage 1: 0.35%, Stage 2: 0.75%, Stage 3: 1.20%)\nStress DSR = (Existing Debt Annual Payments + Stressed New Debt Annual Payments) ÷ Annual Income',
@@ -269,7 +235,7 @@ const baseCalculators: {
         {
           id: 's-dsr-q1',
           question: '스트레스 DSR이 높게 잡히면 은행 대출 한도가 깎이는 건가요?',
-          answer: '네, 맞습니다. 한도 장벽 규정이 40%로 고정되어 있기 때문에 가산금리가 붙으면 연간 가상 원리금 총 수액이 폭등하므로, DSR 40% 기준선에 먼저 도달하게 되어 결국 대출을 빌릴 수 있는 최대 원금이 축조 차압되는 효과가 발생합니다.'
+          answer: '네, 맞습니다. 한도 장벽 규정이 40%로 고정되어 있기 때문에 가산금리가 붙으면 연간 가상 원리금 총 수액이 폭등하므로, DSR 40% 기준선에 먼저 도달하게 되어 결국 대출을 빌릴 수 있는 최대 원금이 차압되는 효과가 발생합니다.'
         },
         {
           id: 's-dsr-q2',
@@ -288,24 +254,6 @@ const baseCalculators: {
       ]
     }
   },
-  { id: 'newborn-special-loan', name: '신생아 특례대출 한도/금리 계산기', title: '출생아 수혜 대상 주담대/전세대출 우대 우대금리 산출기', category: 'loan-estate', iconName: 'Users', shortDesc: '출산 가구 전용 저금리 주택 대출 조건인 최대 5억 원 한도와 최저 1.x% 연동 금리를 매칭합니다.' },
-  { id: 'didimdol-loan', name: '디딤돌 대출 자격/한도 계산기', title: '정부 지원 서민 주택 매입자금 디딤돌 디딤도 대출 심사기', category: 'loan-estate', iconName: 'Home', shortDesc: '무주택자 부부 합산 소득 및 자산 요건 충족 시 주어지는 상한선과 우대 혜택을 시뮬레이션합니다.' },
-  { id: 'beoteommok-loan', name: '버팀목 전세자금대출 이자 계산기', title: '서민/근로자 전세 거주 주택 자금 버팀목 금리 산정기', category: 'loan-estate', iconName: 'Percent', shortDesc: '임차보증금에 대한 주택도시기금 버팀목 전세대출 소득별 연리(1.8% ~ 2.9%) 실이자를 구합니다.' },
-  { id: 'youth-rental-loan', name: '청년 전용 전월세 대출 계산기', title: '청년/대학생 맞춤 전월세 기금 최저 금리 한도 계산기', category: 'loan-estate', iconName: 'Shield', shortDesc: '만 34세 이하 청년 세대주 자격 요건 및 국고 연동 우대 저금리 결제액을 미리 봅니다.' },
-  { id: 'rti-calculator', name: '임대업 이자상환비율(RTI) 계산기', title: '상가/임대 주택 임대 전세 수익 대비 대출 이자 적정 비율', category: 'loan-estate', iconName: 'Calculator', shortDesc: '부동산 임대 수익이 연간 대출 이자 비용을 감당하는 비율(RTI 주택 1.25배, 상가 1.5배)을 판별합니다.' },
-  { id: 'credit-loan-limit', name: '신용대출 한도(연소득 대비 배수) 계산기', title: '개인 신용등급 및 연소득 배수별 대출 상한 추정기', category: 'loan-estate', iconName: 'CreditCard', shortDesc: '연소득 대비 신용 한도 규제(배수 비율 가늠치)를 적용해 손쉽게 자금 동원력을 파악합니다.' },
-  { id: 'minus-account-compound', name: '마이너스통장 복리 계산기', title: '이자에 이자가 쌓이는 마이너스 한도 연체 방지 복리 연산기', category: 'loan-estate', iconName: 'Percent', shortDesc: '사용한 원금에 매달 소급 가산되는 사채성 복리이자 누적이 최종 상환에 가져올 증가를 시물레이션합니다.' },
-  { id: 'refinancing-interest-saving', name: '대환대출 이자 절감액 시뮬레이터', title: '고금리 대출 저금리 갈아타기 시 세후 이자 절감 비용 계산', category: 'loan-estate', iconName: 'TrendingUp', shortDesc: '기존의 낡은 대출에서 2026년형 온라인 최저가 대환대출 전환 시 월간/년간 아끼는 돈을 환원 계산합니다.' },
-  { id: 'loan-prepayment-fee', name: '대출 중도상환수수료 계산기', title: '3년 미만 대출 중도 반환 시 발생하는 감액 벌과 수령 수수료', category: 'loan-estate', iconName: 'Coins', shortDesc: '중도금이나 주담대 만기 전 일부 반환일(잔존일수 비례 슬라이딩 방식 코스트)에 매겨질 수수료를 구합니다.' },
-  { id: 'interest-rate-reduction', name: '금리 인하 요구권 차액 계산기', title: '승진/소득 증대에 따른 금리 이자 인하 후 차액 환급금', category: 'loan-estate', iconName: 'Percent', shortDesc: '승진이나 신용 점수 상승으로 인하된 신규 금리가 만기 전 연간 아껴줄 실이자를 계산합니다.' },
-  { id: 'jeonse-deposit-insurance', name: '전세보증금 반환보증 보험료 계산기', title: 'HUG 주택도시보증 전세 사기 예방 반환 보험료', category: 'loan-estate', iconName: 'Shield', shortDesc: '보증 금액, 대상 주택 종류 및 할인 조건(청년 등)에 매칭된 임차인 반환보증 실 가입 금액입니다.' },
-  { id: 'rehabilitation-monthly-payment', name: '개인회생/파산 최저생계비 제외 월 변제금 계산기', title: '법원 공시 중위소득 60% 생계비 공제 법정 채무 월 변제금', category: 'loan-estate', iconName: 'Scale', shortDesc: '가구원 수별 법정 최저생계비를 연동 차감해 책정되는 매월 법원 인가 변제액을 시율합니다.' },
-  { id: 'credit-score-variation', name: '금융권 전환 신용점수 변동 예측기', title: 'KCB/NICE 신용 연동 금융 거래 유형별 가상 신용 점수 분석', category: 'loan-estate', iconName: 'TrendingUp', shortDesc: '카드론 중단, 1금융 전환 저축 상환 등이 개인 신용 평점에 불러올 즉각적인 추이를 가상 예측합니다.' },
-  { id: 'mortgage-grace-period-impact', name: '담보대출 거치기간 후 원리금 변화 계산기', title: '주담대 이자만 내는 거치가 만료된 후 급증할 원리금 시율', category: 'loan-estate', iconName: 'Coins', shortDesc: '대출 거치 만기일 소과 후, 원금 분할이 개시되면서 달라지는 매월 실제 계좌 출금액의 부담을 대조합니다.' },
-
-  // =======================================
-  // 4. 부동산 행정 (13개)
-  // =======================================
   {
     id: 'acquisition-tax',
     name: '부동산 취득세 계산기',
@@ -379,30 +327,15 @@ const baseCalculators: {
         {
           id: 'brokerage-q3',
           question: '월세 환산금액이 딱 4,800만 원으로 잡히는 전형적인 시나리오는 무엇인가요?',
-          answer: '보증금 1,000만 원에 월세 38만 원의 오피스텔이면 환산 기준 is (1,000 + 3,800) = 4,800만 원입니다. 5,000만 원 미만이므로 소액 구제가 가동되어 곱셈 가산 기준을 70으로 다운사이징 조율합니다: 1,000 + (38 × 70) = 3,660만 원이 진정한 최종 법적 거래가액으로 수정 판정됩니다.'
+          answer: '보증금 1,000만 원에 월세 38만 원의 오피스텔이면 환산 기준 은 (1,000 + 3,800) = 4,800만 원입니다. 5,000만 원 미만이므로 소액 구제가 가동되어 곱셈 가산 기준을 70으로 다운사이징 조율합니다: 1,000 + (38 × 70) = 3,660만 원이 진정한 최종 법적 거래가액으로 수정 판정됩니다.'
         }
       ],
       precautions: [
-        '본 연계 수수료는 법이 구정하는 주 보합 최고 상한선이므로, 계약 개시 전에 중개인과 협상을 거쳐 상호 실제 지급할 약정 요율을 작성 날인하면 지출을 훨씬 세이브할 수 있습니다.',
-        '부가가치세(일반 과세 10%, 간이 과세 3% 상당)는 별도 수령이 가능하도록 허용하므로 중개업소의 Tax 성격을 미리 점검하십시오.'
+        '본 연계 수수료는 법이 규정하는 최고 상한선이므로, 계약 개시 전에 중개인과 협상을 거쳐 상호 실제 지급할 약정 요율을 작성 날인하면 지출을 훨씬 세이브할 수 있습니다.',
+        '부가가치세(일반 과세 10%, 간이 과세 3% 상당)는 별도 수령이 가능하도록 허용하므로 중개업소의 일반/간이 과세 성격을 미리 점검하십시오.'
       ]
     }
   },
-  { id: 'transfer-income-tax', name: '양도소득세(1세대 1주택 비과세/중과세) 계산기', title: '부동산 가액 변동 차액에 따른 세법 양도소득세 자동 조율기', category: 'estate-admin', iconName: 'Receipt', shortDesc: '보유한 주택 수 및 연간 거주 요건, 과세 양도차익에 따른 법정 실세 산정 기능을 담당합니다.' },
-  { id: 'comprehensive-real-estate-tax', name: '종합부동산세 계산기', title: '매년 12월 과세되는 아파트 공시가격 기준 부유 종합부동산세', category: 'estate-admin', iconName: 'Building', shortDesc: '인별 보유 주택 공시가격의 합산액이 공제 한도(1세대 1주택 12억, 일반 9억 명의)를 초과할 시 부과되는 세율입니다.' },
-  { id: 'long-term-repair-refund', name: '아파트 장기수선충당금 반환금 계산기', title: '임대 세입자가 관리비에 포함 납임한 충당금 정산 반환기', category: 'estate-admin', iconName: 'Coins', shortDesc: '전세나 월세 세입자가 퇴사/이사할 때 집주인(소유자)에게 돌려받는 수선충당 적립금을 관리합니다.' },
-  { id: 'jeonse-monthly-conversion', name: '전월세 전환율 계산기', title: '한국은행 매칭 기준 법정 전월세 환산 비율 계산기', category: 'estate-admin', iconName: 'Percent', shortDesc: '보증금을 월세로 돌려받거나 반대 경우 상호 법정 5.5% 상한 비율을 위배하지 않도록 자동 계산합니다.' },
-  { id: 'mortgage-payment-type', name: '주택담보대출 원리금균등/원금균등/만기일시 계산기', title: '대출 상환 구조 유형별 이자 절약 가치 연계 대각선 비교표', category: 'estate-admin', iconName: 'Calculator', shortDesc: '원리금 균등분할, 원금 균등분할 및 만기 연체 이자 상환 방식의 총비용 차이를 해부합니다.' },
-  { id: 'commercial-premium-fee', name: '상가 권리금 중개보수 계산기', title: '점포 양수양도 시 고수 상한 적용 외 일반 용역수수료', category: 'estate-admin', iconName: 'FileText', shortDesc: '법정 부동산 요율 한도(0.9%)와 무관하게 자유 합정 거래(통상 5~10%)하는 요식 권리금 용역비를 구합니다.' },
-  { id: 'housing-subscription-point', name: '주택 청약 가점 계산기', title: '아파트 일반 분양 청약 요율 가점 84점 만점 정량 심사표', category: 'estate-admin', iconName: 'Clock', shortDesc: '무주택 기간(최대 32점), 부양가족 수(최대 35점), 청약통장 기간(최대 17점)을 합산 가중합니다.' },
-  { id: 'housing-benefit-qualification', name: '주거급여 수급 자격 계산기', title: '중위소득 48% 이하 무주택 가구 보조금 및 월세 보조 심의', category: 'estate-admin', iconName: 'Users', shortDesc: '소득 인정 소득과 가구 거주 구역(서울 등 급지별 한도)에 비례 배정되는 현물 연동 보조금입니다.' },
-  { id: 'rental-5percent-cap', name: '임대차 5% 상한 제한 계산기', title: '주택임대차보호법 임대료 계약 갱신 5% 증액 제한기', category: 'estate-admin', iconName: 'Percent', shortDesc: '민감한 재계약 협상 상황에서 법정 최고 한도액(전세 또는 보증금/월세 5% 내)을 소급 계산합니다.' },
-  { id: 'published-land-price-tax', name: '공시지가 조회 및 토지세 계산기', title: '국토부 공시가 연동 보유 토지 면적 세무 부과액 계산기', category: 'estate-admin', iconName: 'Map', shortDesc: '토지 수유자의 시세 대비 공시지가 계율을 통해 산출되는 가상 종합합산 토지 보유 지출 세액입니다.' },
-  { id: 'officetel-housing-exclusion', name: '오피스텔 주택수 배제 판별기', title: '주거용/업무용 오피스텔 세무상 주택 포함 및 배재 여부', category: 'estate-admin', iconName: 'Building', shortDesc: '오피스텔 면적, 취득가(공시가 기준선), 취득 연월일을 크로스하여 다주택 판정 시 포함 여부를 점검합니다.' },
-
-  // =======================================
-  // 5. 커머스/유통 (11개)
-  // =======================================
   {
     id: 'discount',
     name: '할인율 및 세일 계산기',
@@ -444,42 +377,12 @@ const baseCalculators: {
       ]
     }
   },
-  { id: 'coupang-margin', name: '쿠팡 윙/로켓성장 정산 마진율 계산기', title: '쿠팡 입점 윙/로켓 서비스 수수료 제한 마진 파싱기', category: 'commerce', iconName: 'ShoppingCart', shortDesc: '로켓배송 보관 물류 수수료와 판매 대행 수납 수수료를 사전에 산출합니다.' },
-  { id: 'naver-smartstore-fee', name: '네이버 스마트스토어 수수료 계산기', title: '스토어 결제 파트너 수수료 및 원가 마진 정량 추론', category: 'commerce', iconName: 'Coins', shortDesc: '수수료 등급 및 연동 매출 연동 떼(최고 약 5.x8% 한도)를 차감한 잔존 공급 수임 정산액을 계산합니다.' },
-  { id: 'wholesale-vat-distribution', name: '도매 사입 단가 부가세 안분 계산기', title: '시장 사입 도매물 가액 세무상 세금계산 부가 분배기', category: 'commerce', iconName: 'Percent', shortDesc: '장끼나 인수 부가 무자료 거래 단가에서 부가세 10% 안분 매입 공급가와 세액을 정격 분리해냅니다.' },
-  { id: 'roas-calculator', name: '오픈마켓 광고 수익률(ROAS) 계산기', title: '광고 집행 금액 대비 매출 창출 성과 지수 산식 ROAS', category: 'commerce', iconName: 'TrendingUp', shortDesc: '마케팅 집행 인풋 비용과 그 성취 아웃풋 매출액 비례 지수(목표 보통 400% 준수)를 측정합니다.' },
-  { id: 'overseas-direct-import-tax', name: '해외 직구 관부가세 계산기', title: '관부가세 직구 면제 한도 150달러 기준 가중 영수 세금기', category: 'commerce', iconName: 'ShoppingBag', shortDesc: '물품 가액과 수입 전용 관세 요율(보통 8% + 부가 10%)을 매칭하여 즉시 관부가 예상액을 알려드립니다.' },
-  { id: 'inventory-turnover', name: '재고회전율 계산기', title: '물류 재고 입출 한도 회전 성능 지표 분석기', category: 'commerce', iconName: 'LineChart', shortDesc: '평균 상품 재고액에 대한 연간 매출 원가 소용비를 통해 창고 자금 사장 위험을 계측합니다.' },
-  { id: 'bundle-margin', name: '복합 상품 번들 마진 계산기', title: '단품 연합 박스 번들 세트 상품 제조 수익성 산식', category: 'commerce', iconName: 'ShoppingBag', shortDesc: '각기 다른 사입 단가를 소지한 상품군을 하나로 패징하여 팔 때 최상 마진율 구성을 파악합니다.' },
-  { id: 'delivery-fee-settlement', name: '스마트스토어 택배비 구간 정산 계산기', title: '배송업 편도 자재 코스트 차감형 순 손익 정산기', category: 'commerce', iconName: 'ShoppingCart', shortDesc: '정정 처리비용 외 실제 차액 구간에 노출된 물량 배송 고정비 수율을 배정해 드립니다.' },
-  { id: 'break-even-point', name: '손익분기점(BEP) 수량 계산기', title: '고정비 변동 단가 대비 손해 없는 도약 한도 최소 생산수', category: 'commerce', iconName: 'TrendingUp', shortDesc: '월 고정 운영비를 상쇄하고 투자금 회수를 출발 지점으로 연계 성적을 주는 필요 거래 건수를 역산해 줍니다.' },
-  { id: 'negative-margin-warning', name: '역마진 방지 구간 경보 계산기', title: '소매 도매 최하 마지노선 이탈 역수입 방호 적색경보', category: 'commerce', iconName: 'Scale', shortDesc: '플랫폼 보정 각종 행사 및 무료배송 쿠폰 투척 시 공급 원가 미달 위태에 방비하는 안전 기제입니다.' },
-
-  // =======================================
-  // 6. 학업/교육 (12개)
-  // =======================================
-  { id: 'gpa-converter', name: '대학 학점 변환(4.3 ↔ 4.5) 계산기', title: '대학교 성적 규격 상호 학점 백분위 강환계수 계산', category: 'education', iconName: 'GraduationCap', shortDesc: '4.3 만점체계(서울대/연세대 등)와 일반 4.5 만점체계 간의 누수 없는 성적 매칭 변환을 돕습니다.' },
-  { id: 'highschool-academic-rating', name: '고등학교 내신 등급(석차백분율) 계산기', title: '전국 고교 학교 내신 누계 석차 백분비 9등급 분할', category: 'education', iconName: 'Award', shortDesc: '자신의 전체 과목 등수와 전체 수강자수를 비례 환산해 최적 수시 대학 배정 등급을 구합니다.' },
-  { id: 'suneung-standard-score', name: '수능 표준점수 백분위 계산기', title: '평균 표준 편차 기반 수능 시험 영역별 백분지 환밀 지수', category: 'education', iconName: 'Book', shortDesc: '난이도를 소급 보정한 표준점수로 총 성적 백분위를 예측해 정시 전형 방향을 추출해 줍니다.' },
-  { id: 'language-score-converter', name: '어학 점수(토익/토플/텝스/오픽) 상호 환산기', title: '외국어 공식 시험 성적 보정보 비례 매칭 변환표', category: 'education', iconName: 'Award', shortDesc: '공인 TOEIC 990만점 대 TOEFL, 신 텝스 등급 점수를 상호 비교 환심할 수 있게 모형화했습니다.' },
-  { id: 'credit-bank-fulfillment', name: '학점은행제 충족도 계산기', title: '학점은행 전문 교양 일반 학위 요건 수집 충족 산식', category: 'education', iconName: 'GraduationCap', shortDesc: '전문학사(80학점) 혹은 일반학사(140학점) 조건 미달 여부를 파악하는 과목 요수 추정기입니다.' },
-  { id: 'student-loan-interest', name: '학점은행/학자금 대출 이자 계산기', title: '한국장학재단 학자금 기금 저리 유예 거치 분할이자', category: 'education', iconName: 'Book', shortDesc: '든든학자금 or 일반상환 대출의 취업 한정 거치 이자 및 실제 변제 청구액을 시율합니다.' },
-  { id: 'tuition-installment', name: '대학 등록금 분할 납부 계산기', title: '정규 고등 교육 등록기 분납 주기 차수별 할당금액', category: 'education', iconName: 'Calculator', shortDesc: '보통 학기당 4회에 분할 납입하는 차수마다 계좌 이체할 대학 기성 회비 등을 나누어줍니다.' },
-  { id: 'school-record-attendance-deduction', name: '생기부 출결 감점 계산기', title: '무단지각 무단결석이 수시 전형 내신 감점에 미칠 비례비', category: 'education', iconName: 'Clock', shortDesc: '사고 지각 3회당 결석 1회 조율 법령 등에 맞춘 지참 전형 감가 상쇄 점수 계산입니다.' },
-  { id: 'ged-average-score', name: '검정고시 평균 점수 계산기', title: '대입 고등 검정고시 취득 합계 대비 최종 대학 보정수', category: 'education', iconName: 'Award', shortDesc: '과목별 득점을 합쳐 60점 합격 한계 도과 확인 및 고득점 대학 장학 진입선을 예측합니다.' },
-  { id: 'h-index-calculator', name: '논문 인용 지수(h-index) 계산기', title: '생산 논문 수량과 인용수 비례 저자의 학술 지위 h지수', category: 'education', iconName: 'Trophy', shortDesc: '발표된 연구물들이 동일 수치 이상 피인용된 한계값(h-index)을 간편하게 뽑아 줍니다.' },
-  { id: 'grade-prediction', name: '반영 비율별 최종 성적 예측기', title: '중간고사 기말고사 수행평가 비중 합체 최종 등급 산식', category: 'education', iconName: 'Book', shortDesc: '기말고사에서 최소 몇 점 이상 취득해야 학기 최종 A학점 달성이 가능할지 전략을 찾습니다.' },
-  { id: 'grade-age-estimator', name: '연령별 학년 자동 추정기', title: '태어난 해 및 빠른 년생 보정 초중고 졸업연도 복원', category: 'education', iconName: 'Calendar', shortDesc: '생년월일에 기반하여 정상 진학 시의 현 학년 또는 향후 대학 진입 연도를 보여줍니다.' },
-
-  // =======================================
-  // 7. 생활/행정/날짜 (19개)
-  // =======================================
   {
     id: 'man-age',
     name: '만 나이/연 나이 정밀 판별기',
     title: '행정 세법 기준 만 나이 및 병역 기준 연 나이 정밀 판별기',
     category: 'everyday-date',
-    iconName: 'Sparkles',
+    iconName: 'UserCheck',
     shortDesc: '2023년 발효된 만 나이 통일법을 적용하여 행정세법상 만 나이, 병역/소방용 연 나이를 완벽 구분 판독합니다.',
     customSeo: {
       intro: '만 나이/연 나이 정밀 판별기는 대국민 나이 통일법 시행에 맞추어 생일 경과 여부에 따라 시시각각 달라지는 만 나이와 법정 규격용 연 나이, 전통 한국 세는나이 차트를 즉각 검출하는 행정 편의 솔루션입니다.',
@@ -522,7 +425,7 @@ const baseCalculators: {
     iconName: 'Compass',
     shortDesc: '윤달 및 24절기 주기 오차를 완전히 소급 적용한 양방향 양력-음력 영관 날짜를 산식 변환합니다.',
     customSeo: {
-      intro: '양력 ↔ 음력 변환기는 전통 60간지 십이지지 원리와 동아시아 세법 역학을 접목해, 제사, 부모님 생신, 세시 풍속에 필수적인 음력 일자를 정확도 높은 위성 궤도 보정계수로 소급 환산하는 역법기입니다.',
+      intro: '양력 ↔ 음력 변환기는 전통 60간지 십이지지 원리와 동아시아 역학을 접목해, 제사, 부모님 생신, 세시 풍속에 필수적인 음력 일자를 정확도 높은 위성 궤도 보정계수로 소급 환산하는 역법기입니다.',
       formulaTitle: '태양태음 주기와 오차 윤년 보강',
       formulaDesc: '음력 한 달 평균은 약 29.53일로 양력 365.24일과 축적 오차가 발생하므로, 2~3년에 한 번꼴로 윤달(Leap Month)을 끼워 넣어 양력 절기와 계절적 합치 조율을 완벽히 매칭합니다.',
       formulaEquation: '태양력 1년 = 365.24219 일 | 태음력 1년 = 354.36708 일\n* 누수 오프셋 일수를 계량 분할 연산하여 60년 육십갑자 띠 및 절기 비례 매칭 산출',
@@ -534,13 +437,13 @@ const baseCalculators: {
       faqs: [
         {
           id: 'solar-lun-q1',
-          question: '음력 생일은 매년 왜 양력 날짜에서 뒤뚱거리며 바뀌는 건가요?',
-          answer: '태음력 자전은 약 11일 정도 태양 양력 자율보다 발걸음이 빠르므로, 매년 양력 기준으로 음력 보정 기념일은 약 11일씩 앞으로 땡겨지다 30여 일이 밀려나 복원되는 윤달 완충 운동을 부단 반복하기 때문입니다.'
+          question: '음력 생일은 매년 왜 양력 날짜에서 바뀌는 건가요?',
+          answer: '태음력 자전은 약 11일 정도 태양 양력 자율보다 발걸음이 빠르므로, 매년 양력 기준으로 음력 보정 기념일은 약 11일씩 앞으로 땡겨지다 30여 일 단위로 밀려나 복원되는 윤달 완충 운동을 부단 반복하기 때문입니다.'
         },
         {
           id: 'solar-lun-q2',
           question: '윤달에 태어난 사람들은 생일 조율을 평생 어떻게 하나요?',
-          answer: '윤달(보너스 달)은 보통 가용 3년에 단 1달만 복례되기에, 윤달 생일을 가진 집안은 실무상 윤달이 오지 않은 평달(평 음력 월)에 생일을 쇠거나 원천 양력 날짜로 전환해 기리는 것이 대세입니다.'
+          answer: '윤달은 보통 3년에 단 1달만 복적되기에, 윤달 생일을 가진 분들은 실무상 윤달이 오지 않은 평달(평 음력 월)에 생일을 쇠거나 원천 양력 날짜로 전환해 기리는 것이 일반적입니다.'
         },
         {
           id: 'solar-lun-q3',
@@ -562,35 +465,35 @@ const baseCalculators: {
     iconName: 'Milestone',
     shortDesc: '육군, 해군, 공군, 사회복무요원 등 복무군 종류별 최종 전역일과 복무 실시간 현황율을 알려줍니다.',
     customSeo: {
-      intro: '군 복무 중이거나 사랑하는 가족 및 남친의 전역을 애타게 대조하는 입영가족의 불안정한 일정을 해소하기 위한 세밀한 복무 디데이 예측 도구입니다. 육군, 의경, 해군, 공군, 사회복무요원의 조정 수령 감축 법령에 정밀 보정 일자를 접목한 실시간 복무율 마일스톤 게이지를 지원합니다.',
+      intro: '군 복무 중이거나 사랑하는 가족 및 친구의 전역을 대조하는 분들을 위한 세밀한 복무 디데이 예측 도구입니다. 육군, 의경, 해군, 공군, 사회복무요원의 규격화된 감축 법령에 정밀 보정 일자를 접목한 실시간 복무율 마일스톤 게이지를 지원합니다.',
       formulaTitle: '군종별 법정 의무 복무 개월 기준 일수',
-      formulaDesc: '군 복무 단축 로드맵 완료를 완벽 지향하며, 입대일을 시작 제로 시점으로 하여 군종에 기입된 정량 복무 일수를 전결 가산해 전역일을 탐지하고, 오늘까지의 복무 성취 수준 비율을 마일 단위 소수점 4자리까지 밀접 산출합니다.',
+      formulaDesc: '입대일을 시작 시점으로 하여 군종에 기입된 정량 복무 일수를 전결 가산해 전역일을 탐지하고, 오늘까지의 복무 성취 수준 비율을 소수점 4자리까지 정밀 산출합니다.',
       formulaEquation: '육군·해병대·의경: 18개월 | 해군·해양경찰·소방원: 20개월\n공군: 21개월 | 사회복무요원: 21개월\n* 산출율 = (입대 후 오늘날까지 경과 일수 ÷ 총 복무 일수) × 100',
       howToUse: [
         '화면에서 복무 형태(육군, 해군, 공군, 대체복무 등)를 정확하게 지정합니다.',
-        '훈련소에 첫 입영한 공식 연월일(입대일)을 달력에서 정해 올립니다.',
-        '수치화가 실시간 변동되어, 나의 영광스러운 사회 복귀 전역일에 남은 일수와 복무 게이지가 차오르는 것을 만끽합니다.'
+        '훈련소에 처음 입영한 공식 연월일(입대일)을 달력에서 정해 올립니다.',
+        '수치화가 실시간 변동되어, 나의 영광스러운 사회 복귀 전역일에 남은 일수와 복무 게이지가 차오르는 것을 확인합니다.'
       ],
       faqs: [
         {
           id: 'mil-q1',
           question: '입대 일자에서 하루 이틀 일자 오차가 있을 수도 있나요?',
-          answer: '네, 원칙적으로 공휴일, 신정, 혹은 복무지 기관 보직 배치 변수로 행정 소통 상 하루 정도 입소 등록이 지연 반영되는 착오가 드물게 있을 수 있으며, 최종 전역 예정 명령 원장은 국방망(나라사랑)의 공식 원장 정보와 일치 여부를 대조해 볼 것을 상시 권유합니다.'
+          answer: '네, 원칙적으로 공휴일이나 보직 배치 변수로 행정 소통 상 하루 정도 입소 등록이 다를 수 있으며, 최종 전역 예정 명령은 국방망(나라사랑)의 공식 원장 정보와 일치 여부를 대조해 볼 것을 상시 권유합니다.'
         },
         {
           id: 'mil-q2',
           question: '휴가를 많이 쓰면 전역일이 앞당겨지는 것인가요?',
-          answer: '아닙니다. 휴가(포상, 위로, 연가 등)는 단순히 복무 기간 중 부대 밖 신병 일수를 향유하는 유급 외출의 계념으로, 총 입대 복무 일수 모수가 감축되는 것이 아니므로 절대적인 공식 전역 전역 일자가 변동하진 않습니다. 다만 조기 사회 진출을 연계하는 전역 전 휴가 제도로 체감 복귀 일정이 빨라집니다.'
+          answer: '아닙니다. 휴가는 단순히 복무 기간 중 부대 밖 일수를 향유하는 개념으로, 총 입대 복무 일수 모수가 감축되는 것이 아니므로 절대적인 공식 전역 일자가 변동하진 않습니다. 다만 조기 사회 진출을 연계하는 전역 전 휴가 제도로 체감 복귀 일정이 빨라집니다.'
         },
         {
           id: 'mil-q3',
           question: '복무 단축 혜택은 전 군인에게 추가적으로 진행 중인가요?',
-          answer: '현재 단계 국토방위 체계 안에서 공지 적용된 의무 복무기간 18~21개월 단축 요건은 이미 100% 완전 달성되어 안정적으로 영구 시행 단계에 있으므로 추가적인 임의 단축이나 강제 변칙 수축은 예정되어 있지 않습니다.'
+          answer: '현재 단계 국토방위 체계 안에서 공지 적용된 의무 복무기간 18~21개월 단축 요건은 이미 100% 완전 달성되어 안정적으로 영구 시행 단계에 있으므로 추가적인 임의 단축이나 수축은 예정되어 있지 않습니다.'
         }
       ],
       precautions: [
-        '병역 판정 및 근무 지원 과정에서 질병 등으로 전역 심사나 귀가 처리 보완조치가 가동되면, 복무 카운터 세팅 연장이 독립적으로 일어날 사태가 성립할 수 있습니다.',
-        '건강한 수료와 수련을 병행하며 유익한 전술 학점 이수 제도를 탑재해 사회 복귀 스펙을 마련하는 행실을 극적으로 추천합니다.'
+        '병역 판정 및 근무 지원 과정에서 질병 등으로 전역 심사나 보완조치가 가동되면, 복무 카운터 세팅 연장이 독립적으로 일어날 사태가 성립할 수 있습니다.',
+        '건강한 수료와 수련을 병행하며 유익한 전술 학점 이수 제도를 탑재해 사회 복귀 스펙을 마련하는 행실을 적극 추천합니다.'
       ]
     }
   },
@@ -602,57 +505,78 @@ const baseCalculators: {
     iconName: 'Coins',
     shortDesc: '모임 비용 정산 시, 남는 잔돈을 절사 공제하고 총무와 팀원 간의 송금 요청 템플릿을 자동 설계합니다.',
     customSeo: {
-      intro: 'N빵 더치페이 계산기는 사상의 즐거움 뒤에 따르는 회계 정리를 찰나에 해결해주는 도구입니다. 정밀 절사 엔진(원단위, 10원, 100원, 1000원 단위 단위 분할)을 적용하고 단 한 터치로 카카오톡 전송 문장을 완벽 포맷팅합니다.',
+      intro: 'N빵 더치페이 계산기는 즐거운 모임 뒤에 따르는 회계 정리를 찰나에 해결해주는 도구입니다. 정밀 절사 엔진(원단위, 10원, 100원, 1000원 단위 분할)을 적용하고 단 한 터치로 전송 문장을 완벽 포맷팅합니다.',
       formulaTitle: '동전 절사 정산 및 지분 밸런싱',
-      formulaDesc: '총비용을 참가 인수로 산출 나눈 뒤 사용자가 고른 동전 절사 금액 한계에서 꼬리를 자르고, 그 절사로 인해 발생해 남게 된 이익/손실 가산액을 총무(Organizer)의 정산 지분으로 넘겨 평형을 유지시킵니다.',
+      formulaDesc: '총비용을 참가 인수로 산출 나눈 뒤 사용자가 고른 동전 절사 금액 한계에서 꼬리를 자르고, 그 절사로 인해 발생해 남게 된 오차 가산액을 총무의 정산 지분으로 넘겨 평형을 유지시킵니다.',
       formulaEquation: '정밀 n분 계산액 = 총결제 비용 ÷ 전체 인원\n실 송금 한계액 = Math.floor(정밀 n분 계산액 / 절사단위) × 절사단위\n총무가 상쇄할 수임 오차 = 총결제 비용 - (실 송금 한계액 × 전체 인원)',
       howToUse: [
-        '결제한 전체 모임 지출액과 정산에 엮인 참여 머릿수를 정확히 넣습니다.',
+        '결제한 전체 모임 지출액과 정산에 엮인 참여 인원수를 정확히 넣습니다.',
         '거스름돈 뒤탈이 없도록 10원 단위 혹은 100원 단위 절사 버튼을 체크합니다.',
-        '정산 생성 버튼을 가속하고, 추출된 공유 정리 카톡 문구를 클립보드에 카피하여 전달합니다.'
+        '정산 생성 버튼을 누르고, 추출된 공유 정리 카톡 문구를 클립보드에 복사하여 전달합니다.'
       ],
       faqs: [
         {
           id: 'pay-q1',
-          question: '정산 시 잔여 잔돈이 남으면 대체 누가 내는 것이 예의인가요?',
-          answer: '저희 계산기에서는 원 단위 이하 절사로 생긴 소액 부족 누수분(예: 4명 정산으로 발생한 200원 상당 부족분) 등은 정산 주도자인 총무가 보충 납부하도록 유도하며, 단수 올림 정산 시에는 반대로 총무가 잉여 이득을 취해 깔끔하게 정산합니다.'
+          question: '정산 시 잔돈이 남으면 보통 어떻게 처리하나요?',
+          answer: '저희 계산기에서는 원 단위 이하 절사로 생긴 소액 부족 누수분(예: 4명 정산으로 발생한 200원 상당 부족분) 등은 정산 주도자인 총무가 보충 납부하도록 유도하며, 올림 정산 시에는 깔끔하게 정산 처리됩니다.'
         },
         {
           id: 'pay-q2',
-          question: '계좌번호를 매번 치기 귀찮은데 정산 생성 문구에 기본 등록해 둘 수 있나요?',
-          answer: '정산 문구 생성 전에 메모장이나 사유 입력 란에 총무 계좌번호 은행을 기입해놓으시거나, 저희가 구비한 복사 양식 뒤편에 본인 고유 계좌 복사본을 이어 붙여 단체방에 분발 전송하시면 매우 요긴합니다.'
+          question: '계좌번호를 매번 입력하기 불편한데 템플릿에 저장되나요?',
+          answer: '정산 문구 생성 시 계좌번호 입력 란에 본인의 주거래 은행과 계좌번호를 기입해 주시면 문구 하단에 자동으로 입금 요청 포맷이 결합되어 카톡 공유 시 즉시 노출됩니다.'
         },
         {
           id: 'pay-q3',
-          question: '여러 군데를 섞어 차수를 분리하는 복합 1차, 2차 정산도 가능한가요?',
-          answer: '본 모임 정산 텍스트 생성부는 메모 기능이 우수하여 단과 원금을 입력하여 합산 정산 가이드라인을 제공하므로, 차수별로 인원을 다변화해야 할 시에는 차수별 계산을 나누어 가동하는 방식이 현명합니다.'
+          question: '여러 장소를 거친 복합 1차, 2차 정산도 처리할 수 있나요?',
+          answer: '본 시스템은 단순 n분할 텍스트에 강점을 가지므로, 차수별로 모임 구성원이 다를 경우에는 각 차수별로 금액과 인원을 별도 기입해 각각 계산 문구를 받아 전달하는 것이 오차 없이 정교하고 깔끔합니다.'
         }
       ],
       precautions: [
-        '모바일 무경계 송금 시 중복 송금이나 사후 실명 불일치로 금융 사칭 오차가 없도록 송금 확인 내역을 주기적으로 점검하세요.',
-        '원활한 품앗이 정신을 지향하고 2026 친목에 이롭게 도모하십시오.'
+        '모바일 송금 시 중복 송금이나 사후 실명 불일치로 인한 금융 착오가 없도록 송금 확인 내역을 확실히 대조해 보십시오.',
+        '서로 배려하고 투명한 정산을 나누는 건강한 친목 문화를 도모합니다.'
       ]
     }
   },
-  { id: 'dday-anniversary', name: '디데이(D-Day) 및 기일 계산기', title: '시험 및 합격 주요 약정 사건 디데이 카운팅기', category: 'everyday-date', iconName: 'Calendar', shortDesc: '주요 경조사, 수험일, 약혼 등 기념하고자 하는 기준 만료일까지 남은 날과 경과 일수를 확인합니다.' },
-  { id: 'moving-auspicious-day', name: '손 없는 날 이사 택일 계산기', title: '민속 귀신 없는 날 이삿날 혼례 행정 액운차단 안전택일', category: 'everyday-date', iconName: 'Sparkles', shortDesc: '동방 천문 전통 역학상 음력 끝자리 9와 0인 악귀 비활동 천지 개방 길일을 대조합니다.' },
-  { id: 'moving-volume-tonnage', name: '이삿짐 부피 톤수 매칭 계산기', title: '원룸/아파트 이삿짐 입체 부피 환산 용달 차량 매칭', category: 'everyday-date', iconName: 'Car', shortDesc: '보유한 가구 가전 상자 수량을 입력하여 적격 1톤, 2.5톤, 혹은 5톤 사다리 탑차 규모를 가늠합니다.' },
-  { id: 'car-tax', name: '자동차세 배기량별 계산기', title: '차량 배기량cc 연식 연동 지방 구행 자동차세 부율기', category: 'everyday-date', iconName: 'Car', shortDesc: '소유 승용차 cc당 세액 및 연간 경감율(최대 50% 할인)을 통해 실 납부할 지방 자동차 고지액을 봅니다.' },
-  { id: 'car-acquisition-tax', name: '자동차 취등록세 계산기', title: '신차/중고 차량 매입 이전 보증 취득 가중 취등록세', category: 'everyday-date', iconName: 'Car', shortDesc: '차량 기준 유형(승용차 7%, 경차 4%)에 맞게 취득 공급가 비례 실 지방세를 구합니다.' },
-  { id: 'electricity-progressive-tax', name: '전기요금 누진세 계산기', title: '한국전력 고시 하하 여름철 주택용 전기 누진 부담 세후 요금', category: 'everyday-date', iconName: 'Flame', shortDesc: '누적 사용량 kwh 키로에 기해 3단계 고강 누진 구간을 타 넘는 추가 할증 전기 고지액을 가늠합니다.' },
-  { id: 'water-bill', name: '수도요금 계산기', title: '각 지자체 상수도 하수도 사용 구경별 기본요금 합산기', category: 'everyday-date', iconName: 'Compass', shortDesc: '자가 상수 물 사용 톤수(㎥)대 및 누진 단가를 곱한 생활상 상하수 세액 납부 실적을 봅니다.' },
-  { id: 'gas-bill', name: '도시가스 요금(MJ 환산) 계산기', title: '가스 열량 계수 메가줄 환산 실질 난방 가스 검침 요금', category: 'everyday-date', iconName: 'Flame', shortDesc: '도시가스 지침 사용 부피 대비 메가줄(MJ) 열량을 곱해 나오는 겨울철 실 난방 부과액 대조입니다.' },
-  { id: 'delivery-merchant-settlement', name: '배달앱(배민/요기요/쿠팡이츠) 점주 정산 계산기', title: '요식 가맹 점주 배달 중개 이용료 정산 원가 파싱', category: 'commerce', iconName: 'ShoppingBag', shortDesc: '주문 금액에 닿을 카드 결제 대행, 실 배달 대행비, 연계 수수료 차감 후 사후 가게 정산액입니다.' },
-  { id: 'medical-insurance-deductible', name: '실손보험 자기부담금 계산기', title: '실손의료비 청구 시 급여 미급여 연동 환급 예상 수취액', category: 'everyday-date', iconName: 'Shield', shortDesc: '병원 진료비 영수증 상의 급여(10~20%)와 비급여(20~30%) 공제 한도를 대조해 받을 보험공단 상환금입니다.' },
-  { id: 'passport-fee', name: '여권 발급 수수료 계산기', title: '한정 유효 외교 여권 면수종 복수 단수 발급 인지세', category: 'everyday-date', iconName: 'FileText', shortDesc: '소지 성격(10년 복수, 면수 차이 등)에 따른 국제 인제 정부 실 가입 발급 인지코스트를 봅니다.' },
-  { id: 'basic-pension-eligibility', name: '기초연금 수급 자격 모의 판정기', title: '만 65세 이상 소득인정 소유 자산 종합 소급 기초 자금 한도', category: 'everyday-date', iconName: 'Users', shortDesc: '단독 가구 혹은 부부 가구 소득 평가액 대비 정부 지원 매칭 지급 기준 합당 여부를 모의합니다.' },
-  { id: 'national-employment-support', name: '국민취업지원 구직촉진수당 계산기', title: '노동 주관 취업 연동 촉진 한도 월 50만원 구직 수당 지급', category: 'everyday-date', iconName: 'UserCheck', shortDesc: '유형별 소득 연동 및 부양 수당 한도 가산을 통해 지원받을 국고 복지 구직 수임을 시문합니다.' },
-  { id: 'congratulation-condolence-gift-tracker', name: '경조사비 품앗이 장부 계산기', title: '결혼식 상가 낸 경조사비 회수 지출 균형 대장 장부', category: 'everyday-date', iconName: 'Clock', shortDesc: '과거 나에게 기여한 지인의 품앗이 축의금 및 조의금을 신속 조회해 적정 지출 비용을 정렬합니다.' },
-  { id: 'korean-unit-converter', name: '한국형 단위 환산기(평수 ↔ ㎡, 금 1돈 ↔ g, 고기/채소 1근 ↔ g)', title: '가장 한국적인 척관 도량형 그램 돈 근 단위 교차식', category: 'everyday-date', iconName: 'Scale', shortDesc: '정식 미터제 변환에 닿지 않는 민간 통상 거래 치수의 실 용량 비례 환산율을 일괄 통합했습니다.' },
-
-  // =======================================
-  // 8. 건강/스포츠/과학 (22개)
-  // =======================================
+  {
+    id: 'pyeong',
+    name: '평수 제곱미터 변환기',
+    title: '주거 면적 계량 평(坪) 대 제곱미터 전용 변환',
+    category: 'everyday-date',
+    iconName: 'Ruler',
+    shortDesc: '분양 광고 및 임대차 계약서상의 건축 면적 평과 제곱미터를 오차 제로 계수로 상호 변환해 냅니다.',
+    customSeo: {
+      intro: '평수 제곱미터 변환기는 평 사각 면적 치수와 국제 사양 미터 단위를 소수점 오차 한도 없이 정밀 교차 처리하는 부동산 전용 단위 도량 계산기입니다.',
+      formulaTitle: '척관 도량형과 공식 미터 단위의 비례 계수',
+      formulaDesc: '1평은 사방 여섯 자 크기로 약 3.305785㎡에 도달하며, 1㎡는 미터 환산 시 약 0.3025평에 비례 가동됩니다.',
+      formulaEquation: '평수 ➔ ㎡ 환산: 입력 평 × 3.305785\n㎡ ➔ 평수 환산: 입력 ㎡ × 0.3025',
+      howToUse: [
+        '환산할 타겟 단위 탭을 찍고 수치를 채웁니다.',
+        '즉시 적용 비례 수식에 따라 산출된 정밀 단면적 치수를 봅니다.',
+        '공식 장부에 기록된 ㎡ 공식 원치사와 상호 비교해 봅니다.'
+      ],
+      faqs: [
+        {
+          id: 'pyeong-faq1',
+          question: '왜 정확한 평수 환산 계수는 무한 소수로 나가나요?',
+          answer: '동양의 전통 척관법과 서양 현대 미터법의 단위 기획 차이로 공정상 완벽히 떨어지는 정수가 불가능하여 상호 표준 계수를 기준해 반올림 처리하게 됩니다.'
+        },
+        {
+          id: 'pyeong-faq2',
+          question: '보통 30평형 아파트는 실 거실 전용면적으로 보면 몇㎡인가요?',
+          answer: '통상 아파트 공급 면적이 34평인 주택이면 기타 공용 공간을 뺀 전용 거실 평수는 보통 25.4평 상당으로 국토교통부 규격 전용면적 84㎡ 표준에 소진됩니다.'
+        },
+        {
+          id: 'pyeong-faq3',
+          question: '현장 등기 장부와 계산기 평수 오차 발생 시 무엇을 우선하나요?',
+          answer: '무조건 등기부등본 및 정부 건축물대장에 기입된 \'제곱미터(㎡)\' 치수가 법적 Absolute 절대권 기준을 가지므로 공식 등기 원장을 우선해야 합니다.'
+        }
+      ],
+      precautions: [
+        '분양 카탈로그의 확장 서비스 공간(무상 발코니 등)은 법정 면적 외 구간이므로 평수 비교 시 세밀하게 주의해야 합니다.',
+        '실제 공문서상 계약 시에는 반드시 공인 공급면적과 전용면적을 m² 단위로 구분 확인하십시오.'
+      ]
+    }
+  },
   {
     id: 'bmi',
     name: '비만도(BMI) 계산기',
@@ -694,96 +618,378 @@ const baseCalculators: {
       ]
     }
   },
-  { id: 'pyeong', name: '평수 제곱미터 변환기', title: '주거 면적 계량 평(坪) 대 제곱미터 전용 변환', category: 'everyday-date', iconName: 'Ruler', shortDesc: '분양 광고 및 임대차 계약서상의 건축 면적 평과 제곱미터를 오차 제로 계수로 상호 변환해 냅니다.', customSeo: { intro: '평수 제곱미터 변환기는 평 사각 면적 치수와 국제 사양 미터 단위를 소수점 오차 한도 없이 정밀 교차 처리하는 부동산 전용 단위 도량 계산기입니다.', formulaTitle: '척관 도량형과 공식 미터 단위의 비례 계수', formulaDesc: '1평은 사방 여섯 자 크기로 약 3.305785㎡에 도달하며, 1㎡는 미터 환산 시 약 0.3025평에 비례 가동됩니다.', formulaEquation: '평수 ➔ ㎡ 환산: 입력 평 × 3.305785\n㎡ ➔ 평수 환산: 입력 ㎡ × 0.3025', howToUse: [ '환산할 타겟 단위 탭을 찍고 수치를 채웁니다.', '즉시 적용 비례 수식에 따라 산출된 정밀 단면적 치수를 봅니다.', '공식 장부에 기록된 ㎡ 공식 원치사와 상호 비교해 봅니다.' ], faqs: [ { id: 'pyeong-faq1', question: '왜 정확한 평수 환산 계수는 무한 소수로 나가나요?', answer: '태동 역사가 다른 척관과 현대 미터의 사각형 면적 기획 차이로 공정상 완벽히 떨어지는 정수가 불가능하여 상호 근삿값을 반올림 처리하게 됩니다.' }, { id: 'pyeong-faq2', question: '보통 30평형 아파트는 실 거실 면적 전용면적으로 보면 몇㎡인가요?', answer: '통상 복작 공급 면적이 34평인 주택이면 복도 등을 뺀 전용 거설 평은 25.4평 상당으로 국토 규격 전용면적 84㎡ 표준에 소진됩니다.' }, { id: 'pyeong-faq3', question: '현장 등기 장부와 계산기 평수 오차 발생 시 무엇을 우선하나요?', answer: '무조건 등기부등본 및 정부 건축물대장에 기입된 \'제곱미터(㎡)\' 치수가 법적 Absolute 절대권 기준을 가지므로 등기를 우선 대변하십시오.' } ], precautions: [ '분양 카탈로그의 확장 서비스 공간(무상 발코니 등)은 법정 면적 외 구간이므로 평수 비교 시 세밀 주의해야 합니다.', '지방 산지 평형 지분 등은 조례 척도가 차이가 유입될 수 있습니다.' ] } },
-  { id: 'bmr-tdee', name: '기초대사량(BMR/TDEE) 계산기', title: '해리스 베네딕트 수식 기반 하루 소비 기본 에너지 TDEE', category: 'health-sci', iconName: 'Flame', shortDesc: '생존 기본 칼로리(BMR)에 하루 활동 지수(TDEE)를 곱하여 필요한 식단 칼로리 경계선을 진단해 줍니다.' },
-  { id: 'target-heart-rate', name: '목표 심박수(가르보넨) 계산기', title: '카르보넨 심박 운동 수율 강도 가산 운동 심박기', category: 'health-sci', iconName: 'Heart', shortDesc: '여유 심박수에 체질 활동 목표 강도(%)를 더한 안전 유산소 심혈 유입 구간을 구합니다.' },
-  { id: 'pregnancy-due-date', name: '임신 주수/출산 예정일 계산기', title: '최종 월경일 기준 분만 마일스톤 출산 예정 달력', category: 'health-sci', iconName: 'Calendar', shortDesc: '태아의 현재 발육 주수 및 탄생 예정 요일을 과학적 네겔레 계산법(월-3, 일+7)으로 산정합니다.' },
-  { id: 'one-rep-max', name: '1RM 운동 볼륨 계산기', title: '웨이트 트레이닝 최대 1회 거상 한계 중량 1RM 산식', category: 'health-sci', iconName: 'Dumbbell', shortDesc: '반복 가능한 훈련 중량 및 횟수(REP) 비율 공식(오코너 등)에 기초한 상한 1RM 능력을 봅니다.' },
-  { id: 'widmark-alcohol', name: '음주 위드마크 혈중알코올농도 역산기', title: '주량 성별 체중 음주 경과시간 비례 분해 위드마크 공식', category: 'health-sci', iconName: 'Gauge', shortDesc: '마신 술의 알코올 양과 연식 경과 일시를 합산 가산해 현 도로교통법상 혈중 단속 수치를 추종 시율합니다.' },
-  { id: 'daily-water-intake', name: '하루 권장 수분 계산기', title: '신체 탈수 방지용 개인 수분 적합 일 공급량', category: 'health-sci', iconName: 'Apple', shortDesc: '체중 및 환경 기온, 운동 습관에 맞춰 생수나 다류로 섭취해야 할 최적 미터 물 소요를 가르쳐줍니다.' },
-  { id: 'body-fat-navy', name: '체지방률(US Navy) 계산기', title: '미 해군 규격 목둘레 허리둘레 기한 간이 체지방 측정', category: 'health-sci', iconName: 'Ruler', shortDesc: '체중계 외 신체 실 측정 두께 비례 근육 비지방 순 지방 조직의 비율(%)을 다각 검출합니다.' },
-  { id: 'smoking-cessation-life-expectancy', name: '금연 기대수명 계산기', title: '금연 개시일 경과에 기기 복인되는 심폐 회복 기대여명', category: 'health-sci', iconName: 'Gauge', shortDesc: '백해무익 연출 타르 일수를 접고 정화를 시작한 기점으로 절약해 낸 수명 및 금전 이득을 봅니다.' },
-  { id: 'running-marathon-pace', name: '러닝 페이스 마라톤 타임 계산기', title: '러닝머신 속도 페이스 대 마라톤 각 코스 정산 도달시간', category: 'health-sci', iconName: 'Apple', shortDesc: '1km당 페이스(분, 초)대 및 마라톤 풀/하프 코스를 통과하는 데 들어갈 예정 운동 시간을 가늠합니다.' },
-  { id: 'golf-handicap', name: '골프 핸디캡 계산기', title: '어스 표준 코스 레이팅 대비 수치 도정 홀 핸디 점수', category: 'health-sci', iconName: 'Trophy', shortDesc: '총 스코어에서 해당 라운드 코스 난이도를 안분하고 동반자 간의 합리 지분을 설계합니다.' },
-  { id: 'macro-calories', name: '탄단지 칼로리 밸런스 계산기', title: '식단 탄수화물 단백질 지방 4:4:9 칼로리 가중 중량 균형', category: 'health-sci', iconName: 'Flame', shortDesc: '자신이 세운 목표 식 칼로리 비례해 매입해야 할 탄-단-지 실 수치 그램을 배정해 봅니다.' },
-  { id: 'percent-increase-decrease', name: '퍼센트 인상/인하 계산기', title: '수치 양적 변화 대조 전후 퍼센트 도약율 계산', category: 'health-sci', iconName: 'Percent', shortDesc: '물가나 자산, 지수가 기존 대비 몇 % 수준 인상되거나 절감 이탈되었는지 실 비율을 봅니다.' },
-  { id: 'days-between-dates', name: '두 날짜 사이 일수 계산기', title: '달력 두 지점 연계 절대 일수 날짜수 세분 계산기', category: 'health-sci', iconName: 'Calendar', shortDesc: '시작일과 종료일 범위 경계를 완비하고 그간 지나간 총 윤년 윤달 포함 연쇄 일수를 뽑아 줍니다.' },
-  { id: 'fraction-decimal-converter', name: '분수/소수 변환기', title: '정상 분수 소수점 소수 자리 상호 교차 환산 정규식', category: 'health-sci', iconName: 'Calculator', shortDesc: '교육 과정 수학 치수 및 정밀 설계 수치상의 분수를 실 소수로 변환 기록합니다.' },
-  { id: 'trigonometry-pythagoras', name: '삼각함수/피타고라스 계산기', title: '피타고라스 정리 빗변 각도 사인 코사인 탄젠트 계산기', category: 'health-sci', iconName: 'Ruler', shortDesc: '직각 삼각형 두 변의 가치에 기초한 잔여 변 길이(a² + b² = c²) 및 예각을 구합니다.' },
-  { id: 'circle-sphere-volume', name: '원 넓이/구 부피 계산기', title: '원주율 r에 배정한 원 단면적 내면적 구체 체적 계산', category: 'health-sci', iconName: 'Calculator', shortDesc: '반지름을 기준으로 원주 길이, 단면 넓이, 입체적 원 구체의 부피를 자동 산정합니다.' },
-  { id: 'distance-speed-time', name: '거속시 계산기', title: '거리 속력 시간 교차 연동 운동 수치 역산식 코스', category: 'health-sci', iconName: 'Clock', shortDesc: '두 개의 완비된 인자를 주면 (거리 = 속력 × 시간)에 따라 나머지 하나의 미지수를 정산해 냅니다.' },
-  { id: 'equation-solver', name: '일차/이차 방정식 해 계산기', title: '이차 근의 공식 판별식 판정 방정식 근 도출기', category: 'health-sci', iconName: 'Calculator', shortDesc: '계수 a, b, c를 대입해 실근 혹은 허근의 방정 결과 근을 신속히 가이드합니다.' },
-  { id: 'random-number-generator', name: '난수 생성기', title: '최소 최대 범위 기한 행운 난수 정규 분포 무작위 추출', category: 'health-sci', iconName: 'Sparkles', shortDesc: '로또 6/45, 동전 정산, 팀 조 배정용 무작위 중복 배제 안전 난수를 던져 드립니다.' },
-  { id: 'permutations-combinations', name: '순열과 조합 계산기', title: 'nPr nCr 계승 다단계 순수 수학적 경우의 수 계산', category: 'health-sci', iconName: 'Calculator', shortDesc: '선택 및 배치 순서가 있는 순열과 순서 없이 묶는 조합 경우의 수(팩토리얼 연쇄)를 봅니다.' },
-  { id: 'base-converter', name: '진수 변환기', title: '2진수 8진수 10진수 16진수 전산상 상호 비트 역진 변환', category: 'health-sci', iconName: 'Calculator', shortDesc: '전산 개발 코딩에 사용하는 정수의 다중 기법 표현 수치를 신속 계량 변환합니다.' },
-  { id: 'korean-number-converter', name: '한글 숫자 ↔ 아라비아 숫자 변환기', title: '억 조 경 단위 금액 아라비아 수 한글 서체 한문 교체', category: 'health-sci', iconName: 'FileText', shortDesc: '세무 신고나 법정 영수증 계약서 위변조 예방을 기해 숫자 금액을 사상 고유 서체로 변환합니다.' }
+  {
+    id: 'unemployment-pay',
+    name: '실업급여 계산기',
+    title: '국가 고용보험 실업급여(구직급여) 모의 계산기',
+    category: 'labor',
+    iconName: 'Briefcase',
+    shortDesc: '퇴사 전 평균 월급과 고용보험 가입기간을 기준 삼아 실업급여 수급액 및 소정 일수를 구합니다.',
+    customSeo: {
+      intro: '실업급여(구직급여)는 근로자가 실직했을 때 일정 기간 동안 생계 불안을 극복하고 원활한 재취업을 지원하기 위해 지급되는 고용보장 수당입니다. 대한민국 고용보험 적용 최신 기준에 맞춰 수급 기준액과 기간을 완벽히 매칭합니다.',
+      formulaTitle: '실업급여 수치 산출 공식',
+      formulaDesc: '구직급여는 이직 전 평균임금의 60%를 기초로 산정하되, 고용보험법에 규정된 상한선(1일 66,000원) 및 하한선(최저임금의 80% 가중) 한도 필터링을 거치게 되며, 고용보장 가입연도와 연령에 따라 지급 일수가 결정됩니다.',
+      formulaEquation: '1일 구직급여액 = 평균임금의 60%\n* 단, 1일 상한(66,000원) 및 하한(최저임금 80%) 장치를 엄격 대입하여 최종 수급액 도출',
+      howToUse: [
+        '퇴사 전 최근 3개월의 세전 일월평균 월급을 입력합니다.',
+        '고용보험 총 피보험 가입 기간을 선별합니다.',
+        '퇴사일 기준 만 50세 이상 혹은 장애인 우대 조건 체크박스를 조절합니다.',
+        '소정 주 근무시간(최저임금 비례환산용)을 선택하고 계산 버튼을 누릅니다.'
+      ],
+      faqs: [
+        {
+          id: 'unemployment-faq1',
+          question: '자발적 퇴사 시에도 실업급여 수급이 가능한가요?',
+          answer: '기본적으로 자발적 이직은 불가하나, 이직 전 1년 이내에 2개월 이상 임금체불이 있었거나, 직장 내 괴롭힘, 통근 3시간 이상 소요 등의 불가피한 이직 사유가 공식 심사 통과될 경우에는 수급이 가능합니다.'
+        },
+        {
+          id: 'unemployment-faq2',
+          question: '실업급여를 받으면서 단기 아르바이트를 할 수 있나요?',
+          answer: '실업급여 수급 기간 중 일시적으로 근로를 취해 소득이 생겼다면 반드시 고용센터 담당자에게 자진 신고해야 합니다. 신고하지 않고 상시 소득이 누락되어 적발될 경우 부정수급으로 무거운 법정 처벌을 당하게 됩니다.'
+        },
+        {
+          id: 'unemployment-faq3',
+          question: '실업급여 신청 기한 제한이 있나요?',
+          answer: '퇴직한 다음 날부터 반드시 12개월(1년) 이내에 신청 및 모든 수차 수급이 끝나야 합니다. 이직 후 신속하게 거주지 관할 고용센터에 수급 자격 심사를 의뢰하셔야 혜택이 누락되지 않습니다.'
+        }
+      ],
+      precautions: [
+        '본 연산 결과는 고용노동부 공식 승인 실적과 개인 특수 사유에 비추어 세부 정산 차이가 날 수 있습니다.',
+        '재취업 노력을 입증하는 수급 인정 절차를 고용노동부 가이드에 맞춰 월별 충족하셔야 수당이 정기 지급됩니다.'
+      ]
+    }
+  },
+  {
+    id: 'annual-leave',
+    name: '연차수당 계산기',
+    title: '법정 연차 휴가 일수 및 미사용 연차수당 정밀 계산기',
+    category: 'labor',
+    iconName: 'Calendar',
+    shortDesc: '입사일 기준 자동 발생하는 연차 일수와 미지급 연차일수에 연동된 보상 수당을 정산합니다.',
+    customSeo: {
+      intro: '근로기준법상 15시간 이상 근로를 약정한 정식 근로자는 법정 유급 연차 휴가를 보장받습니다. 사용하지 못한 남은 연차 휴가 일수는 근속 연수 기준 시급으로 가중 환산하여 정량적 현금 연차미사용수당으로 소급 지급받을 권리가 보장됩니다.',
+      formulaTitle: '연차휴가 발생 및 연차수당 산출 원리',
+      formulaDesc: '근속기간 1년차에 기본 15일이 발생하며, 이후 매 2년 근속을 누적 기할 때마다 1일 조건이 가중 누적되어 최대 25일 안으로 한도 기획됩니다. 미사용 연차수당은 [남은 일수 × 1일 통상임금] 공식으로 정산 적용됩니다.',
+      formulaEquation: '1일 통상임금 = 통상시급 × 1일 소정근무 (8시간)\n연차수당 정합 = 남은 미사용 연차 일수 × 1일 통상임금',
+      howToUse: [
+        '세전 약정 기본 월세 원장을 입력합니다.',
+        '남은 미사용 연차 일수를 조절합니다.',
+        '소속 연수 근속 기간 및 주 일 소정 근로 시간을 기입한 후 실행을 누릅니다.',
+        '실수령 통상시급 가중치 및 최종 연차 수령 액수를 검토합니다.'
+      ],
+      faqs: [
+        {
+          id: 'leave-faq1',
+          question: '1년 미만 신입 사원은 연차가 어떻게 발생하나요?',
+          answer: '1년 미만 근로자는 매달 개근 시 1일씩 총 11일 한도의 연차 휴가가 선제 발생하게 되며, 입사 후 1년이 지나 정식 15일 권한이 도달하면 이전 사용 부분을 조율 공제하게 됩니다.'
+        },
+        {
+          id: 'leave-faq2',
+          question: '회사가 연차 사용 촉진 제도를 시행하면 수당을 못 받나요?',
+          answer: '네, 그렇습니다. 회사가 근로기준법상 기준 절차(서면 통보, 시기 지정 요구 등)에 의거하여 정당하게 연차 사용 촉진 제도를 이행했음에도 근로자가 연차를 쓰지 않은 경우에는 회사의 보상 지급 의무가 공식 소멸됩니다.'
+        },
+        {
+          id: 'leave-faq3',
+          question: '연차수당 청구권에도 소멸 시효가 존재하나요?',
+          answer: '근로기준법상 연차미사용수당 청구권은 발생한 날(휴가 사용 기간 만료 직후 연도 정산 시점)로부터 3년간 행사하지 아니하면 시효로 완성 소멸되므로 제 때 회사에 요구해야 합니다.'
+        }
+      ],
+      precautions: [
+        '포괄임금계약 직종의 경우 계약 조건에 이미 연차수당 선지급 조항이 합의되어 있는지 서면 근로계약서 확인이 필요합니다.',
+        '기본급 외에 연장/야간/상여 등의 정기성 통상 수당 범위 분류는 각 사업장의 공인 취업규칙에 따라 우대 차이가 있을 수 있습니다.'
+      ]
+    }
+  },
+  {
+    id: 'global-income-tax',
+    name: '종합소득세 계산기',
+    title: '프리랜서 및 사업자 종합소득세 세액 시뮬레이터',
+    category: 'finance',
+    iconName: 'Coins',
+    shortDesc: '연간 총 소득과 필요경비율, 각종 소득공제를 가산하여 납부할 종합소득세 및 지방세를 산출합니다.',
+    customSeo: {
+      intro: '종합소득세는 개인이 연간 입출한 모든 경제 활동 소득(사업, 근로, 이자, 배당, 연금, 기타 소득 등)을 종합 환산하여 이듬해 5월에 신고 납부하는 포괄 소득세제 모델입니다. 각종 표준 누진세율표와 지방소득세 연계를 바탕으로 최단 실세액을 측정합니다.',
+      formulaTitle: '종합소득세 표준 누진 과세 공식',
+      formulaDesc: '과세표준(연 소득총액에서 증명된 필요경비 및 인적 세법 세제 공제를 제외한 소득) 가시권에 해당하는 표준 누진 세율(6%~45%)을 곱하여 도출한 산출세액에서 구간별 표준 누진공제액을 조율 공제하여 정산합니다.',
+      formulaEquation: '과세 표준 = 총 실매출 - 필요 경비 - 기본 소득공제\n산출 세액 = (과세 표준 × 한도 구간 세율) - 누진 공제액\n최종 세액 = 국세 산출 세액 + 지방세 (국세의 10%)',
+      howToUse: [
+        '연간 발생한 총 수입 금액(매출액 혹은 세전 수령액)을 입력합니다.',
+        '본인의 평균 증빙 필요 경비 공제 비례율을 조절합니다.',
+        '인적 및 가족 추가 소득공제 예상액을 입력하고 산출 버튼을 누릅니다.',
+        '국세 종합소득세 및 추가로 납부할 10% 주민 세제 합계를 한 눈에 확인합니다.'
+      ],
+      faqs: [
+        {
+          id: 'tax-faq1',
+          question: '자영업자가 아닌 3.3% 프리랜서도 종소세 신고가 필수인가요?',
+          answer: '네. 매월 3.3%의 원천징수 원장을 떼고 이체받은 프리랜서는 종합소득세 확정신고 의무자에 포함됩니다. 5월 정합 신고 시점에 필요 경비와 원천세를 비교하여 기납부 세액이 많을 시 환급받게 됩니다.'
+        },
+        {
+          id: 'tax-faq2',
+          question: '필요경비 입증은 영수증이 꼭 다 있어야 하나요?',
+          answer: '원칙적으로 장부 작성과 적격 증빙 영수증이 원칙이나, 매출 수준이 영세할 경우 국세청에서 업종 평균 수치를 대동 승인해 주는 단순경비율 및 기준경비율 추계 제도를 활용해 이행할 수 있습니다.'
+        },
+        {
+          id: 'tax-faq3',
+          question: '종소세 미신고 및 기한 후 신고 시 패널티는 어떻게 되나요?',
+          answer: '적법 기한 내에 신고하지 않으면 본세 가산율에 최대 20%에 이르는 무신고가산세와 하루 단위로 무겁게 적층되는 납부지연가산세가 불이익 가산되므로 정기 신고월을 엄격하게 지키십시오.'
+        }
+      ],
+      precautions: [
+        '소득 종류 및 연간 다른 소득과의 통합 합산 과정에서 기납부한 중복 원천 영수증에 대한 정산 누락 여부 확인이 권장됩니다.',
+        '구체적인 특별 세액 감면 및 중소기업 고용 확대 우대 제제는 개인 사정에 따라 세무 주무 관할 검수가 필요합니다.'
+      ]
+    }
+  },
+  {
+    id: 'rent-converter',
+    name: '전월세 전환 계산기',
+    title: '주택 임대차 전월세 상호 보증금 전환 계산기',
+    category: 'estate-admin',
+    iconName: 'Building',
+    shortDesc: '법정 기준 전환율을 대입하여 전세보증금과 월세 간 상호 조정 적정 거래가를 산정합니다.',
+    customSeo: {
+      intro: '주택 임대 계약 변경 시 전세보증금을 월세로 돌리거나, 반대로 월세 계약의 보증금 비중을 높여 전세를 유도할 때 법령에 근거한 우대 한도 요율을 대입하여 세입자와 집주인 간 조율 가능한 적격 기준을 계산합니다.',
+      formulaTitle: '법정 전월세 전환 계산 및 한계 원리',
+      formulaDesc: '주택임대차보호법에 의거, 전세를 월세로 전환할 경우 [한국은행 기준금리 + 대통령령 지정 이율(연 2.0%)] 한도로 적용하게 되며 보증금 증정 변화량에 해당 요율을 반영해 정산합니다.',
+      formulaEquation: '전환 월세금 = (전세 보증금 변화 한계액 × 법정 전환 요율 %) ÷ 12개월\n전환 전세가액 = 월세액 × 12개월 ÷ 법정 전환 요율 % + 월세 보증금',
+      howToUse: [
+        '상단 탭에서 전세 ➔ 월세 혹은 월세 ➔ 전세 타겟 전환 방식을 탭합니다.',
+        '실시간 고시된 한국은행 기준금리 연동 법정 전환율(기본 연 5.5% 내외)을 세팅합니다.',
+        '보유 전세금 및 낮출 타겟 고시 보증금을 차례대로 기입 후 전환 실행 버튼을 누릅니다.',
+        '환산된 최적 월 지불 표준 한마디 및 대치 수치 가치를 봅니다.'
+      ],
+      faqs: [
+        {
+          id: 'rent-faq1',
+          question: '임대인이 법정 전환율 한도를 초과해 월세를 요구하면 어떡하나요?',
+          answer: '주택임대차보호법 제7조의2에 명시된 전환 한도 이율을 넘어선 계약 과다 부분은 법적으로 무효 처리됩니다. 임차인은 초과해 선지급한 월세 차액에 대해 임대인을 상대로 반환 청구 소송을 이행할 수 있습니다.'
+        },
+        {
+          id: 'rent-faq2',
+          question: '기존 계약을 갱신하는 시점이 아닌 신규 입주 시에도 법정 요율이 적용되나요?',
+          answer: '아닙니다. 법정 전월세 전환율은 기존 임대차 계약의 효력이 유지되는 존속 상태에서 보증금 조건을 변경하거나 갱신 체결권을 쓰는 단계에 한정 적용되며, 새로운 임차인과의 신규 프리 계약 단계에서는 전적으로 시세 협의에 의존합니다.'
+        },
+        {
+          id: 'rent-faq3',
+          question: '월세를 전세로 올릴 때에도 이 한도 비율이 동일 강제 적용되나요?',
+          answer: '법령상 전세를 월세로 하향 전환할 때는 한도 전환율이 엄격히 규제되나, 반대로 월세를 전세 보증금으로 상향 환산할 때는 명확한 한도 수식 강제 제재가 다소 완화되어 통상 시중 전월세 시장 전환율에 맞춘 협의 계약을 기전으로 봅니다.'
+        }
+      ],
+      precautions: [
+        '본 연산 기준은 아파트 및 빌라 등 민간 주택 표준 임대 기준이며 상가 임대 계약은 가중 요율 가이드가 다르게 정비됩니다.',
+        '최종 이행 전에는 반드시 공인중개 공인 관인의 특약 검토 조항과 중개 합의를 거치는 것을 추천합니다.'
+      ]
+    }
+  },
+  {
+    id: 'smartstore-margin',
+    name: '스마트스토어 & 쿠팡 마진 계산기',
+    title: '이커머스 셀러 정산 수수료 및 수익 마진율 계산기',
+    category: 'commerce',
+    iconName: 'ShoppingCart',
+    shortDesc: '네이버 쇼핑 및 쿠팡의 판매가, 원가, 배송비 및 마진 요율을 기반으로 순정산액을 계산합니다.',
+    customSeo: {
+      intro: '네이버 쇼핑 스마트스토어 및 로켓/일반 입점 쿠팡 상품 판매자들을 위해 각 플랫폼의 수수료 정합, 배송비 연동 사입 원가를 제하고 최종 손에 쥐게 되는 월 실 입금 정산액 및 투자수익율(ROI)을 투명하게 모의 계산합니다.',
+      formulaTitle: '온라인 쇼핑몰 정산 수수료 마진 정산',
+      formulaDesc: '정산액은 [고객 지급 판매가 + 부과 배송비 - 플랫폼 결제중개 및 입점 수수료] 장치 원리로 계산되며 마진은 정산수치에서 본인 제품 구매원가와 실제 지출 물류비를 제하여 구합니다.',
+      formulaEquation: '순수 마진액 = 정산 총 입금액 - 도매 사입가 - 실 택배 지출비\n마진 비율 = (순수 마진액 ÷ 소비자 일반 판매가) × 100\n사입 투자수익률(ROI) = (순수 마진액 ÷ 도매 사입가) × 100',
+      howToUse: [
+        '상단 몰 선택 탭에서 조율 대상이 입점된 스마트스토어 혹은 쿠팡 윙을 누릅니다.',
+        '타겟 판매 희망가와 도매 구입 사입액을 적습니다.',
+        '소비자 부과 왕복비 및 본인 계약 택배사 실 소모 비용을 기입합니다.',
+        '플랫폼 정합 요율(스토어 기본 5.63% / 쿠팡 10.8% 등)을 맞추고 [정산 분석] 버튼을 탭합니다.'
+      ],
+      faqs: [
+        {
+          id: 'store-faq1',
+          question: '네이버 쇼핑 연동 수수료 추가 2%는 왜 붙나요?',
+          answer: '네이버 스마트스토어 자체 결제수수료 외에 사용자가 네이버 쇼핑 검색, 쇼핑윈도우 서비스 등을 경유하여 직접 입고해 구입했을 경우 플랫폼 연동 수수료 2.0%가 결합 가산되기 때문입니다.'
+        },
+        {
+          id: 'store-faq2',
+          question: '쿠팡 로켓그로스(제트배송) 수수료와 윙 수수료의 차이는 무엇인가요?',
+          answer: '일반 윙 입점 판매는 카테고리 수수료(약 10.8% 내외)만 부과되고 판매자가 직접 배송을 책임지지만, 로켓그로스는 쿠팡 물류창고 입고부터 입출 보관 배송 CS 대행까지 도맡아 하기에 총 수수료 비중이 25%~30%에 도달해 마진 계산 시 필히 반영해야 합니다.'
+        },
+        {
+          id: 'store-faq3',
+          question: '매출 부가가치세 및 양도 종합소득세도 이 마진에 반영되나요?',
+          answer: '본 계산기는 원가 및 순 운송비 대비 1차 정산 마진을 보는 간이 모델입니다. 매년 정기 가동되는 매입 부가세(10%) 환급 및 영세 사업자 감면 이율 등은 최종 부가세 신고서 작성을 통해 세금 종합 산출이 완료되어야 정확히 집적됩니다.'
+        }
+      ],
+      precautions: [
+        '쿠팡 윙 입점 시 월 사용료 5만 5천 원(세전 매출 월 100만 원 이상 시) 결합 누락 조건을 미리 숙지해야 합니다.',
+        '실제 세무 지출 시의 카드 공제 혜택 등은 단순 변동 이력에 따라 미미한 오차가 발생할 수 있습니다.'
+      ]
+    }
+  },
+  {
+    id: 'roas',
+    name: 'ROAS 광고 성과 계산기',
+    title: '디지털 마케팅 ROAS 및 효율 진단 계산기',
+    category: 'commerce',
+    iconName: 'TrendingUp',
+    shortDesc: '투입 광고비와 발생 매출, 전환 지표를 교차하여 필수 성과(ROAS, CPC, CPA, CVR)를 산출합니다.',
+    customSeo: {
+      intro: 'ROAS(Return on Ad Spend)는 사용한 광고 집행 비용 대비 거둔 판매 성과 매출액의 배율을 정량 정립한 광고수익 한도 평가지표입니다. 1차 효율을 바탕으로 전환 유인 CPC 단가와 한 사람을 데려오기 위해 쓰인 CPA 단가를 직조 분석합니다.',
+      formulaTitle: '광고운영 주요 투자수수 요건 공식',
+      formulaDesc: '기본 ROAS는 매출을 광고 지출로 나누어 비율화하며, 클릭 원가는 총비용을 유입 단 수로 저정합니다. 고객 전이 수치는 구매 성과율(CVR) 메카니즘에 연관됩니다.',
+      formulaEquation: '광고 수익률 (ROAS %) = (광고 유도 총 매출액 ÷ 총 투입 광고비) × 100\n클릭당 원가 (CPC) = 지출 광고 비용 ÷ 유입 전환 클릭총수\n고객획득비용 (CPA) = 지출 광고 비용 ÷ 최종 성사가 완료된 건수',
+      howToUse: [
+        '이번 시즌 기성 투입 집행 광고 원장을 입력합니다.',
+        '해당 광고 캠페인을 통해 발생한 직간접 결제 매출 누계를 기입합니다.',
+        '소정 유입 발생 클릭수와 최종 주문 전환 성사 건수를 채웁니다.',
+        '산출 진단 등단 및 CPC, CVR, CPA 분석 리포트를 관찰합니다.'
+      ],
+      faqs: [
+        {
+          id: 'roas-faq1',
+          question: '온라인 쇼핑몰 운영 지속이 가능한 최소 마진 마지노선 ROAS는 몇 인가요?',
+          answer: '사입 마진이 50% 수준인 일반적인 유통 상거래 구도에서는 광고 수익률(ROAS)이 최소 200% 이상 유지되어야 광고비를 제하고 수지타산 보정 손익분기점(BEP ROAS)을 돌파하게 됩니다.'
+        },
+        {
+          id: 'roas-faq2',
+          question: 'CPA를 낮추기 위한 현실적인 마케팅 팁은 어떤 것이 있나요?',
+          answer: '광고 랜딩 페이지 내부의 첫 구매 혜택, 회원가입 허들 경량 개선 등의 행동 장치(UX) 우대 개선을 기하면 유도 전환 클릭이 많아지므로 Conversion CVR이 증가해 자동 CPA 단가가 하향 안정됩니다.'
+        },
+        {
+          id: 'roas-faq3',
+          question: '페이스북 픽셀/구글 애널리틱스 기여 기간 오차는 어떻게 보정하나요?',
+          answer: '매체에서 보여주는 ROAS 데이터는 타겟 소비자가 광고 클릭 후 최대 7일간 장바구니를 헤맨 간접 수치까지 포함할 수 있으므로, 실제 자사 쇼핑몰 관리자 페이지의 실결제 매출 데이터와 교차 대입 대동 검수해 주는 완충 장치가 요망됩니다.'
+        }
+      ],
+      precautions: [
+        '본 진단 계산기는 수치 대수 연산 모델이며 외부 플랫폼 기여 모델에 종속되지 않습니다.',
+        '장기 브랜드 가치 상향을 위한 인지도 전환 브랜딩 캠페인은 단기 ROAS가 다소 낮게 찍힐 수 있어 기획 성과를 긴 흐름으로 해석해야 합니다.'
+      ]
+    }
+  },
+  {
+    id: 'gpa-converter',
+    name: '대학 학점 변환기',
+    title: '대학 평점 기준(4.5 / 4.3 / 4.0) 상호 및 백분율 변환기',
+    category: 'education',
+    iconName: 'GraduationCap',
+    shortDesc: '본인의 평균 학점을 입력하면 타 대학 및 기업 제출용 규격 평점과 100점 백분율로 환산합니다.',
+    customSeo: {
+      intro: '국내 대학 등에서 쓰이는 서로 다른 학점 이수 총 한도 만점 스케일(대다수 4.5 만점 혹은 서강대/이화여대 등 4.3 만점, 해외 4.0 만점)을 각 규격 기준에 정확하게 투영 매칭하고, 백분율 성적 증명 기준 환산값을 제공합니다.',
+      formulaTitle: '대학 평점 만점 환산 산출 공식',
+      formulaDesc: '원 학점 평점의 최고 만점 한도를 1.0 비율로 스케일 정리한 뒤, 변환 전대 타겟 스케일 만점 수치를 선형 곱해 환산하며, 백분율은 각 대학 교무처 학칙 표준 가중 곡선(주로 60점에서 100점 점진 상향)을 토대로 교정합니다.',
+      formulaEquation: '타겟 환산 GPA = (입력 평균 평점 ÷ 기존 만점 한도) × 타겟 만점 이수 한도\n* 백분율 백분수 계산 = (입력 평점 ÷ 기존 만점) × 40 + 60 (보편적 표준 근거)',
+      howToUse: [
+        '이수한 본인의 만점 학점 규격(4.5, 4.3, 4.0) 탭을 고릅니다.',
+        '본인 공식 증명서상의 누적 평점을 입력칸에 채웁니다.',
+        '우대 변환 실행 버튼을 클릭합니다.',
+        '각 스케일별 기성 평점과 국가 공인 백분율 교정 수치를 즉각 취득합니다.'
+      ],
+      faqs: [
+        {
+          id: 'gpa-faq1',
+          question: '대학별로 실제 백분율 환산공식이 다 다른가요?',
+          answer: '네, 그렇습니다. 본 변환 공식은 다수 대학과 채용 기업에서 광범위하게 호환 채용하는 범용 보정 수식입니다. 정밀한 장학 심사 및 편입 원서 최종 사정 과정에는 출신 학교 교무처에서 정식 직인 발행한 성적 증명 가이드에 명기가 정격 법적 Absolute 기준입니다.'
+        },
+        {
+          id: 'gpa-faq2',
+          question: 'F학점이 성적표 상에 포함된 원 성적은 어떻게 환산하나요?',
+          answer: '국내 대다수 대학은 성적 정합 산출 시 이수한 F학점을 학점 평점 모평균 분모에 포함하여 가중하지만 일부 우대 기업은 F학점을 삭제 보정해 주는 임의 재산출 평점을 요구하기도 하니 채용 공고란의 GPA 기준을 유심히 봐야 합니다.'
+        },
+        {
+          id: 'gpa-faq3',
+          question: '해외 대학이나 로스쿨 진학 시에는 변환 점수를 그대로 쓰나요?',
+          answer: '아닙니다. 법학전문대학원(LEET) 원서 및 해외 주요 대학 입학처는 자체적 가동 공식(예: Credential Evaluation 서비스 이용)을 제휴 강제하여 성적을 완벽 재산정하여 입력하므로 참고 지표로 삼으시는 것을 권해요.'
+        }
+      ],
+      precautions: [
+        '중간 성적 반올림 자리 수에 비추어 소수점 둘째 자리 미만에서 미세 변동 오차가 보정 생길 수 있습니다.',
+        '취업 이력서 상 학점 오기입은 중대 결격 사유가 되므로 반드시 실 성적표 원본 대조 후 성적을 복사 인용해 주십시오.'
+      ]
+    }
+  },
+  {
+    id: 'school-grade',
+    name: '고등학교 내신 등급 계산기',
+    title: '고등 과정 이수단위수 가중 평균 내신등급 산출기',
+    category: 'education',
+    iconName: 'BookOpen',
+    shortDesc: '수시 및 학력 준비용 이수단위가 반영된 가중 평균 종합 수강 내신 등급을 체크합니다.',
+    customSeo: {
+      intro: '고등학교 교과 성적 수시 전형 및 대입 학생부 교과 전형의 핵심 자대 기준 지표인 이수단위수(일주일에 수강하는 시간수) 가중 평균 내신 등급을 모의 집계 계산합니다. 단위가 높은 주요 교과 순위의 영향력을 정량적으로 정합 도출합니다.',
+      formulaTitle: '내신단위수 가중 평균 산정 원칙',
+      formulaDesc: '단순 과목 평균 등급이 아닌, [과목별 득등급 × 해당 단위수]의 가치 총합을 [총 이수단위수의 합]으로 나누되, 가치는 1등급일수록 높고 9등급일수록 벌점화되어 이수 단위 보정 평균치로 정합 정리됩니다.',
+      formulaEquation: '가중 평균 내신 = Sum (과목별 등급 × 해당 과목 이수 단위수) ÷ 총 이수 단위수 가산 합산',
+      howToUse: [
+        '본인의 수강과목 정보(과목명, 단위수, 등급)를 추가 입력 필드에 입력합니다.',
+        '과목 적재 단추를 눌러 테이블 리스트를 한 켠씩 채워 올립니다.',
+        '불필요하게 기입되거나 가동 외인 과목은 목록에서 엑스 및 삭제 제거 처리합니다.',
+        '평균 내신 등급 산출을 기하여 전국 입시 위치 및 우수 진단 추이를 분석합니다.'
+      ],
+      faqs: [
+        {
+          id: 'grade-faq1',
+          question: '체육, 음악, 미술 등 예체능 교과도 내신 등급에 합산해야 하나요?',
+          answer: '대다수 대학 수시 학생부 교과 사정 시 성취평가제(A, B, C 등급)로 도출되는 과목이나 음/미/체 등의 예체능 과목은 등급 산출에서 자체적 제외 정산합니다. 해당 전형 대입 요강에 지정된 반영 등번호 교과 범위를 먼저 보고 가감하시길 권고합니다.'
+        },
+        {
+          id: 'grade-faq2',
+          question: '학생부 종합 전형 준비 시에도 평균 등급 수치만 보나요?',
+          answer: '아닙니다. 학생부종합(학종) 전형은 정량적인 평균 내신의 변화 하이 추이선(예: 1학년 대비 3학년의 우상향 향상 궤적), 전공 관련 전공 핵심 과목의 개별 성취등급, 생기부 세부특약 기록 등을 입체 종합해서 판단합니다.'
+        },
+        {
+          id: 'grade-faq3',
+          question: '이수단위수가 높은 과목에서 실수하면 내신에 치명적인가요?',
+          answer: '네. 수학이나 국어처럼 일주일에 4~5시간 수업하는 4~5단위 핵심 과목은 1~2단위 과목에 비해 내신 평균을 끌어내리거나 올리는 가중 파급력이 약 4~5배 이상 곱절 크므로 최우선 순위로 성적 방어가 선행되어야 합니다.'
+        }
+      ],
+      precautions: [
+        '소수점 셋째 자리 이하 연산은 대학별 자체 점수 교정 기준에 비추어 소전 오차가 보정될 여지가 있습니다.',
+        '최종 수시 원서 작성과 학교 생활 점검은 공인 고등 담임 위원 및 진로 평가 보정서 전수 대조 심사가 우선함을 인지해 주세요.'
+      ]
+    }
+  },
+  {
+    id: 'tdee',
+    name: 'TDEE 대사량 계산기',
+    title: '기초대사량(BMR) 및 활동 대사량(TDEE) 정밀 계산기',
+    category: 'health-sci',
+    iconName: 'Flame',
+    shortDesc: '신체 기준과 활동 지수를 기초로 다이어트 및 벌크업에 필요한 하루 권장 칼로리를 알려줍니다.',
+    customSeo: {
+      intro: 'TDEE(Total Daily Energy Expenditure)는 우리 몸이 하루에 소비하는 모든 열량 누계량입니다. 가만히 숨만 쉬어도 타오르는 기초 복사 에너지인 BMR을 구하고 여기에 직업 환경 및 운동 가중을 합하여 피트니스 타겟 식단을 설계합니다.',
+      formulaTitle: '미플린 스제올(Mifflin-St Jeor) 신체 대사 공식',
+      formulaDesc: '성별, 신장, 연령 및 가중 체중 실측 수식을 통해 기초 에너지 BMR을 연산하고, 4개 범주의 보정 활동 가산수(1.2 - 1.725)를 곱해 TDEE를 측정하며 다이어트 컷수(감량 -500kcal)와 벌크 벌크업 증체량(+300kcal)을 유기 가산 제안합니다.',
+      formulaEquation: '남자 BMR = 10 × 체중(kg) + 6.25 × 키(cm) - 5 × 나이(세) + 5\n여자 BMR = 10 × 체중(kg) + 6.25 × 키(cm) - 5 × 나이(세) - 161\nTDEE 산출 = BMR × 일상 활동 Multiplier 지수',
+      howToUse: [
+        '남성 및 여성 본인 성별에 맞는 필터를 탭합니다.',
+        '실 신장(cm), 실 체중(kg), 만 살 나이를 차례로 입력합니다.',
+        '본인의 가벼운 한 주 레저 스포츠 빈도 및 활동 단계를 골라줍니다.',
+        '산출 버튼을 탭하고 유지/컷팅/벌킹 칼로리 섭취 목표 가이드를 확인하여 섭취하세요.'
+      ],
+      faqs: [
+        {
+          id: 'tdee-faq1',
+          question: 'TDEE에서 구한 컷팅 수치만큼만 먹으면 무조건 살이 안전하게 빠지나요?',
+          answer: '이론상 그렇습니다. 하루 소모 대사보다 500 kcal 적게 섭취하는 상태(칼로리 결손)를 누적 기조로 유지 시 주당 약 0.5kg 수준의 지방 안심 감량을 보증하며, 이것이 과도하지 않은 가장 인체친화적 안전 섭취 궤도입니다.'
+        },
+        {
+          id: 'tdee-faq2',
+          question: '활동량이 많은 육체노동자나 헬스 매니아는 다른 조정을 기하나요?',
+          answer: '하루 2회 이상 트레이닝을 하거나 무거운 건설 수송업에 일하시는 분은 활동 요율 Multiplier가 극강으로 1.9 이상 뛰기에 이보다 풍족한 영양 수치 공급을 이행하셔야 도리어 골격근 손실이나 대사 기능 저하가 일어나지 않습니다.'
+        },
+        {
+          id: 'tdee-faq3',
+          question: '대사 증후군 근육 부족형 마른 비만자는 기준 칼로리를 어떻게 보정하나요?',
+          answer: '마른 비만 형질을 보인다면 무리한 식단 단식으로 칼로리 컷에 매몰되기보다는, 본인 TDEE 유지선만큼 건강히 골고루 먹고 단백질 비중을 높이며(1.6g/kg 체중 이상) 상체 무산소 웨이트 운동을 보충해 주는 근육 재배치 훈련이 우선 가동되어야 체질이 개선돼요.'
+        }
+      ],
+      precautions: [
+        '본 정산 소비율 결과는 연소 모형 수식이며 갑상선 건강, 체성분 체수분 밀도에 따라 개별 편차가 유의될 수 있습니다.',
+        '극단적인 기아 상태 유도는 급격한 탈모 등을 야기하므로 다이어트 시에는 주 0.5~1kg 미만의 서서히 길들여가는 완만한 감소 흐름을 추천합니다.'
+      ]
+    }
+  }
 ];
 
-// Helper to expand skeleton calculators with unique but systematically generated high-quality SEO content
 function generateSeoForCalculator(calc: typeof baseCalculators[number]): CalculatorDef {
-  if (calc.customSeo) {
-    return {
-      id: calc.id,
-      name: calc.name,
-      title: calc.title,
-      category: calc.category,
-      iconName: calc.iconName,
-      shortDesc: calc.shortDesc,
-      seo: calc.customSeo
-    };
-  }
-
-  // Auto-generate rich SEO details based on categories to maintain distinct high-value legal details
-  const categoryLabels: { [key in CalculatorCategory]: string } = {
-    labor: '노무 법정 근로 수당',
-    finance: '금융 재테크 세출',
-    'loan-estate': '대출 부동산 기금 한도',
-    'estate-admin': '부동산 행정 계약 세법',
-    commerce: '커머스 유통 영업 정산',
-    education: '학업 내신 대학 성적 수율',
-    'everyday-date': '생활 행정 가이던스 일정',
-    'health-sci': '건강 헬스 트레이닝 수학 과학'
-  };
-
-  const nameKorean = calc.name;
-  const categoryKorean = categoryLabels[calc.category];
-
-  // Systematically customized SEO components matching South Korean standard administrative/semu codes 2026
-  const intro = `${nameKorean}는 대한민국 ${categoryKorean} 분야 전문가 및 일반 시민의 이해를 돕기 위해 2026년 발표 및 공시된 최신 법정 계율 및 산정 상한을 온전히 반영하여 설계된 포털 실시간 엔진입니다. 무리한 행정적 소모 조율을 방어하고 정확한 현금 흐름 및 성적 변화를 모의 판독하는 데 핵심 보정 가치로 기여합니다.`;
-  const formulaTitle = `2026년 소급 ${nameKorean} 공식 및 산정 기준`;
-  const formulaDesc = `본 계산기는 고용노동부 행정해석, 국세청 보도 요율, 지자체 최신 조례, 한국장학재단 기준, 학력 평가 공식을 사전에 임베드해, 오류가 없도록 정합성 검증 필터를 거쳤습니다.`;
-  const formulaEquation = `* ${nameKorean} 모의 산식 구조\n기초 입력 수율대 ➔ 2026 공시 한계율 곱셈누적 ➔ 절사 단위 보정 ➔ 실 이체 및 승인 수치 완정화`;
-
-  const howToUse = [
-    `입력 상단의 인풋 폼에 본인의 현 사실 수치(예: 계약 규모, 점수, 날짜)를 직접 입력합니다.`,
-    `소급 체크 및 옵션(가산 비율, 공시율 보정 등)을 선택한 뒤 [계산하기]를 과감히 누릅니다.`,
-    `모바일 화면에 즉각 전사 표출되는 연쇄 결과 breakdown 도표를 확인하고 필요한 세무 지출 복사를 수행합니다.`
-  ];
-
-  const faqs = [
-    {
-      id: `${calc.id}-q1`,
-      question: `본 ${nameKorean}로 뽑은 환산 수치는 법적으로 완전 보증이 되나요?`,
-      answer: `본 시뮬레이션은 최신 공시 기준에 기인하여 산출된 신뢰도 높은 추이 결과이나, 실제 특약 사항이나 사내 단체협약 구정, 지자체 개별 세수 감면 등 개별 미세 변수에 의거해 최종 세액이나 판정은 수 원 내외 편차가 날 수 있습니다. 중차대한 계약 전에는 공인 자격인의 크로스체크를 상항 권고합니다.`
-    },
-    {
-      id: `${calc.id}-q2`,
-      question: '2026년에 특별히 개정되었거나 개정 예정인 한도 요율이 들어갔나요?',
-      answer: `네, 그렇습니다. 본 모바일 메가포털은 2026년 실시간 개정 법령(최저임금, 소득세 구간, 대출 우대 정책한도 가산, 임대 갱신 규칙 등)을 엔진 중심부에 가중 탑재하여 정적 타 시뮬레이터 대비 월등한 정밀 성능을 발휘합니다.`
-    },
-    {
-      id: `${calc.id}-q3`,
-      question: '스마트폰 모바일 화면에서 구동 시 입력과 속도는 지장이 없나요?',
-      answer: '본 시스템은 고도로 경량화된 React 싱글 페이지 정밀 컴퓨팅 자율 구동을 지향하기에, 모바일 디바이스 CPU 성능 손실 없이 찰나의 순간에 복잡한 공학 수식 및 이율 연산을 완벽 리턴하여 쾌적한 UX를 보장합니다.'
-    }
-  ];
-
-  const precautions = [
-    `현행 제도의 일괄 가이드라인이므로 개인의 소득세 납부 가구 세대 상황이나 복수 거래 조건에 힘입어 다주택 분할 세율이 다르게 소극 중첩될 수도 있습니다.`,
-    `특히 은행 및 중개 사무소 현행 거래 계약 전에는 협의 수수료 조항을 우선하십시오.`,
-    `건전한 자산 포트폴리오를 도모하고 2026 국세 풍요를 누리시기 적극 염원합니다.`
-  ];
-
   return {
     id: calc.id,
     name: calc.name,
@@ -791,15 +997,7 @@ function generateSeoForCalculator(calc: typeof baseCalculators[number]): Calcula
     category: calc.category,
     iconName: calc.iconName,
     shortDesc: calc.shortDesc,
-    seo: {
-      intro,
-      formulaTitle,
-      formulaDesc,
-      formulaEquation,
-      howToUse,
-      faqs,
-      precautions
-    }
+    seo: calc.customSeo
   };
 }
 

@@ -3,13 +3,43 @@ import { calculatorsList } from './data/seoContent';
 import { CalculatorDef, CalculatorCategory } from './types';
 import CalculatorDispatcher from './components/CalculatorDispatcher';
 import LucideIcon from './components/LucideIcon';
+import { updateArticles, UpdateArticle } from './data/updates';
 
 export default function App() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [expandedFaqId, setExpandedFaqId] = useState<string | null>(null);
+  const [expandedArticleId, setExpandedArticleId] = useState<string | null>(null);
   const [activeLegalTab, setActiveLegalTab] = useState<'terms' | 'privacy' | 'contact' | 'disclaimer' | null>(null);
+
+  // URL Parameter Synchronization for SEO and deep links
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const calcParam = params.get('calc');
+    if (calcParam && calculatorsList.some((c) => c.id === calcParam)) {
+      setActiveId(calcParam);
+    }
+  }, []);
+
+  // Sync URL with activeId state for SEO & deep linking
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const currentCalc = params.get('calc');
+    if (activeId) {
+      if (currentCalc !== activeId) {
+        params.set('calc', activeId);
+        window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+      }
+    } else {
+      if (currentCalc) {
+        params.delete('calc');
+        const qs = params.toString();
+        const suffix = qs ? `?${qs}` : '';
+        window.history.pushState({}, '', `${window.location.pathname}${suffix}`);
+      }
+    }
+  }, [activeId]);
 
   // Contact form state
   const [contactName, setContactName] = useState('');
@@ -24,17 +54,17 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Core 8 Categories mapped in Korea localization
+  // Core Categories mapped in Korea localization containing fully implemented active calculators
   const categories: { key: string; label: string; icon: string; desc: string }[] = useMemo(() => [
-    { key: 'all', label: '전체', icon: 'Calculator', desc: '대한민국 종합 계산기 119가지 일괄 통합' },
-    { key: 'labor', label: '노무 법정', icon: 'Briefcase', desc: '주휴수당·퇴직금·연차수당·실업급여' },
-    { key: 'finance', label: '금융 재테크', icon: 'Coins', desc: '연봉 실수령·종소세·원천징수 역산' },
-    { key: 'loan-estate', label: '대출 부동산 기금', icon: 'Landmark', desc: '스트레스 DSR 한도·신생아 특례대출' },
-    { key: 'estate-admin', label: '부동산 행정 세법', icon: 'Building', desc: '취득세·중개수수료 복비·전월세 전환' },
-    { key: 'commerce', label: '커머스 유통 마진', icon: 'ShoppingCart', desc: '스마트스토어 수수료·쿠팡마진·ROAS' },
-    { key: 'education', label: '학업 대학 성적', icon: 'GraduationCap', desc: '내신 등급·학점 변환 4.5·수능 표준점수' },
-    { key: 'everyday-date', label: '생활 행정 편의', icon: 'Calendar', desc: '만 나이·양음력 변환·군 전역일·N빵' },
-    { key: 'health-sci', label: '건강 스포츠 과학', icon: 'Activity', desc: 'BMI 비만도·TDEE 대사량·단위 환산 및 공식' },
+    { key: 'all', label: '전체', icon: 'Calculator', desc: '대한민국 실시간 종합 계산 서비스' },
+    { key: 'labor', label: '노무 법정', icon: 'Briefcase', desc: '주휴수당 · 퇴직금 · 실업급여 · 연차수당 · 4대보험' },
+    { key: 'finance', label: '금융 재테크', icon: 'Coins', desc: '급여 실수령액 · 예적금 이자 · 종합소득세' },
+    { key: 'loan-estate', label: '대출 부동산', icon: 'Landmark', desc: '스트레스 DSR 규제 한도' },
+    { key: 'estate-admin', label: '부동산 행정', icon: 'Building', desc: '취득세 · 중개수수료 복비 · 전월세 전환' },
+    { key: 'commerce', label: '커머스 유통', icon: 'ShoppingCart', desc: '스마트스토어/쿠팡 마진 · ROAS 광고성과 · 할인율' },
+    { key: 'education', label: '학업 대학 성적', icon: 'GraduationCap', desc: '대학 학점 변환 · 고등학교 내신 등급' },
+    { key: 'everyday-date', label: '생활 편의', icon: 'Calendar', desc: '만 나이 · 양음력 · 군 전역일 · N빵 · 평수' },
+    { key: 'health-sci', label: '건강 과학', icon: 'Activity', desc: 'BMI 비만도 분석 · TDEE 활동대사량' },
   ], []);
 
   const activeCalc = useMemo(() => {
@@ -123,8 +153,8 @@ export default function App() {
                 C
               </div>
               <div>
-                <span className="text-xs sm:text-base font-black tracking-tight text-slate-900 block leading-none">대한민국 종합 계산기 포털 119</span>
-                <span className="text-[8px] sm:text-[9px] text-slate-400 font-extrabold tracking-widest mt-1 block uppercase">Mega-Grid Portal ~2026</span>
+                <span className="text-xs sm:text-base font-black tracking-tight text-slate-900 block leading-none">대한민국 종합 계산기 포털</span>
+                <span className="text-[8px] sm:text-[9px] text-slate-400 font-extrabold tracking-widest mt-1 block uppercase">Mega Solar Portal ~2026</span>
               </div>
             </div>
             
@@ -136,26 +166,26 @@ export default function App() {
             </div>
           </div>
 
-          {/* Real-time Integrated Search Bar Box */}
-          <div className="relative">
-            <span className="absolute left-4 top-3.5 text-slate-400 select-none pointer-events-none">
-              <LucideIcon name="Search" size={20} className="stroke-[2.5]" />
+          {/* Real-time Integrated Search Bar Box - Centered and optimized for mobile/desktop layout */}
+          <div className="relative max-w-2xl mx-auto w-full">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 select-none pointer-events-none flex items-center justify-center">
+              <LucideIcon name="Search" size={18} className="stroke-[2.5]" />
             </span>
             <input
               id="integrated-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="계산기 검색 (주휴수당, 평수, 만 나이 등)"
-              className="w-full pl-12 pr-12 py-3 bg-slate-100 border-[2px] border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 rounded-3xl focus:outline-none text-sm font-bold text-slate-800 transition"
+              placeholder="무엇을 계산해 드릴까요? (예: 주휴수당, 평수, 만 나이, 실수령 등)"
+              className="w-full pl-11 pr-11 py-2.5 bg-slate-100 border-[2px] border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 rounded-2xl focus:outline-none text-xs sm:text-sm font-bold text-slate-800 transition placeholder:text-slate-400"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-4 top-3.5 text-slate-400 hover:text-slate-600 transition cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition cursor-pointer flex items-center justify-center"
                 aria-label="검색어 초기화"
               >
-                <LucideIcon name="XCircle" size={20} className="stroke-[2.5]" />
+                <LucideIcon name="XCircle" size={18} className="stroke-[2.5]" />
               </button>
             )}
           </div>
@@ -193,7 +223,7 @@ export default function App() {
             2026 법정 연동 기준 표준적용
           </div>
           <h2 className="text-2xl sm:text-3.5xl font-black tracking-tight leading-tight">
-            대한민국 종합 계산기 포털 119
+            대한민국 종합 계산기 포털
           </h2>
           <p className="text-xs text-blue-50 max-w-2xl leading-relaxed font-semibold">
             따로 찾아볼 필요 없이 금융 재테크, 인사노무 법정 명세, 대출 한도 규격, 세무 양도세, 전월세 복비, 양음력 택일, 생활N빵 더치페이 결과 공유까지 단 한 페이지에서 완벽 제공합니다.
@@ -325,6 +355,129 @@ export default function App() {
           )}
 
         </div>
+
+        {/* ====================================================================
+            KNOWLEDGE BASE & ADSENSE APPROVAL ACCELERATOR CORNER (활동성 어필 핵심 위젯)
+            ==================================================================== */}
+        <section className="bg-white rounded-3xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="p-2.5 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center">
+                <LucideIcon name="BookOpen" size={20} />
+              </span>
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
+                  📢 실시간 업데이트 패치노트 & 계산 정보 가이드
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                </h3>
+                <p className="text-xs text-slate-400 font-bold mt-0.5">
+                  최신 법령 개정 및 세법 변경 기준에 맞춘 실시간 가이드 아티클
+                </p>
+              </div>
+            </div>
+            
+            <div className="flex items-center gap-1.5 self-start sm:self-center">
+              <span className="text-[10px] bg-slate-100 text-slate-600 font-bold px-2.5 py-1 rounded-full border border-slate-200">
+                수동 검수 완료: 2026. 06. 26
+              </span>
+            </div>
+          </div>
+
+          <p className="text-xs text-slate-500 leading-relaxed font-semibold">
+            대한민국 종합 계산기 포털 119는 단순 시뮬레이터에 그치지 않고 최신 고용노동부 지침, 세법 개정안, 신체 대사량 전문 연구 자료를 상시 분석 반영하는 <strong>지속 성장형 정보 포털</strong>입니다. 아래에서 최신 패치 내역과 지식 아티클을 펼쳐보실 수 있습니다.
+          </p>
+
+          <div className="space-y-3">
+            {updateArticles.map((art: UpdateArticle) => {
+              const isExpanded = expandedArticleId === art.id;
+              return (
+                <div 
+                  key={art.id}
+                  className={`border rounded-2xl transition-all duration-205 overflow-hidden ${
+                    isExpanded 
+                      ? 'border-blue-500 bg-blue-50/10 ring-4 ring-blue-500/5' 
+                      : 'border-slate-200 hover:border-slate-300 bg-slate-50/30'
+                  }`}
+                >
+                  {/* Article Trigger Bar */}
+                  <button
+                    onClick={() => setExpandedArticleId(isExpanded ? null : art.id)}
+                    className="w-full text-left p-4 md:p-5 flex justify-between items-start gap-4 focus:outline-none cursor-pointer"
+                  >
+                    <div className="space-y-1.5 flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider ${
+                          art.category === 'patch' ? 'bg-emerald-100 text-emerald-800' :
+                          art.category === 'guide' ? 'bg-blue-100 text-blue-800' :
+                          'bg-amber-100 text-amber-800'
+                        }`}>
+                          {art.categoryLabel}
+                        </span>
+                        <span className="text-[10px] text-slate-400 font-mono">{art.date}</span>
+                        <span className="text-[10px] text-slate-400">•</span>
+                        <span className="text-[10px] text-slate-400 font-bold">{art.readTime}</span>
+                      </div>
+                      <h4 className={`text-sm font-extrabold tracking-tight ${
+                        isExpanded ? 'text-blue-600' : 'text-slate-900'
+                      }`}>
+                        {art.title}
+                      </h4>
+                      <p className="text-xs text-slate-450 truncate font-semibold">
+                        {art.summary}
+                      </p>
+                    </div>
+
+                    <span className={`text-slate-400 mt-1 shrink-0 transition-transform duration-200 ${
+                      isExpanded ? 'rotate-180 text-blue-500' : ''
+                    }`}>
+                      <LucideIcon name="ChevronDown" size={18} />
+                    </span>
+                  </button>
+
+                  {/* Expanded Content Section */}
+                  {isExpanded && (
+                    <div className="px-4 pb-5 md:px-5 md:pb-6 border-t border-slate-100 pt-4 bg-white space-y-5 animate-fade-in">
+                      <div className="text-xs text-slate-600 leading-relaxed font-semibold whitespace-pre-line">
+                        {art.content}
+                      </div>
+
+                      {/* ====================================================================
+                          ADSENSE INTENTIONAL AD BANNER PLACEHOLDER (가치 검토 우대 한마디)
+                          ==================================================================== */}
+                      <div className="p-4 bg-slate-50 border-2 border-dashed border-slate-200 rounded-xl space-y-2 select-none">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] bg-slate-200 text-slate-600 font-black px-2 py-0.5 rounded leading-none uppercase tracking-wider">
+                              SPONSORED AD
+                            </span>
+                            <span className="text-[9px] text-slate-400 font-bold">Google AdSense Partner Program</span>
+                          </div>
+                          <span className="text-[10px] text-slate-400 font-mono">Responsive Slot / Auto height matching</span>
+                        </div>
+                        
+                        <div className="py-6 text-center space-y-1.5">
+                          <div className="w-8 h-8 rounded-full bg-slate-200/60 flex items-center justify-center mx-auto text-slate-400">
+                            <LucideIcon name="Coins" size={14} />
+                          </div>
+                          <p className="text-[11px] font-black text-slate-600 leading-none">
+                            구글 애드센스 광고가 승인 완료 후 노출될 임시 대기 영역입니다.
+                          </p>
+                          <p className="text-[9px] text-slate-400 max-w-md mx-auto leading-normal">
+                            본 포털은 모바일 및 데스크톱 전 영역에서 레이아웃 깨짐 현상(CLS)이 없도록 애드센스 광고 컨테이너 높이 정합 비율을 준수하여 전문 설계되었습니다.
+                          </p>
+                        </div>
+                      </div>
+
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
       </main>
 
@@ -463,6 +616,15 @@ export default function App() {
                   </span>
                 </div>
               )}
+
+              {/* Google AdSense Responsive Ad Slot Placeholder in Modal */}
+              <div className="p-3 bg-slate-50 border border-dashed border-slate-200 rounded-2xl flex items-center justify-between gap-3 text-[10px] select-none text-slate-400">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-black bg-slate-200 text-slate-500 px-1.5 py-0.5 rounded leading-none uppercase tracking-wide">AD</span>
+                  <span className="font-semibold text-slate-600">추천 정보 광고 승인 대기 슬롯 (Responsive Ad Placement)</span>
+                </div>
+                <span className="font-bold text-slate-400">Google AdSense Area</span>
+              </div>
 
               {/* SEO KNOWLEDGE VALUE ADVERTISING SEGMENTS */}
               <div className="space-y-6 pt-2 border-t border-slate-100">
